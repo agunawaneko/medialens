@@ -89,6 +89,26 @@ separate key for each of them.
 
 ## Installation
 
+### Install from a Jellyfin repository (recommended)
+
+1. Open the Jellyfin Dashboard and go to **Plugins → Repositories**.
+2. Click the **+** button to add a new repository.
+3. Enter a name (for example `WokeJellyfinPro`).
+4. Paste the repository URL:
+
+   ```
+   https://raw.githubusercontent.com/agunawaneko/wokejellyfin/main/manifest.json
+   ```
+
+   Use the `raw.githubusercontent.com` URL above. The `github.com/.../blob/...`
+   page URL does **not** work because it returns HTML instead of the manifest JSON.
+5. Click **Save**, then open the **Catalog** tab and refresh.
+6. Find **WokeJellyfinPro**, install it, and restart Jellyfin.
+7. Open **Dashboard → Plugins → WokeJellyfinPro**, paste your `jwk_live_...` key
+   into **Subscription API key**, then click **Save and activate**.
+
+### Manual installation
+
 1. Copy `wokejellyfinpro.dll`,`logo.png` and `meta.json` into
    `<jellyfin-config>/plugins/WokeJellyfinPro/`.
 2. Restart Jellyfin.

@@ -223,8 +223,9 @@
                         type: 'GET',
                         url: ApiClient.getUrl('WokeJellyfinPro/Status'),
                         dataType: 'json'
-                    }).then(setStatus).catch(function () {
-                        q('ConnectionStatus').textContent = 'Status: unable to load plugin status';
+                    }).then(setStatus).catch(function (err) {
+                        var detail = (err && (err.message || err.statusText || err.responseText)) || 'unknown error';
+                        q('ConnectionStatus').textContent = 'Status: unable to load plugin status (' + detail + ')';
                     });
                 }
 
@@ -279,8 +280,9 @@
                             ? 'Activated. ' + (msg || '')
                             : 'Activation failed: ' + (msg || err || 'unknown error');
                         loadStatus();
-                    }).catch(function () {
-                        q('ActivationResult').textContent = 'Activation failed. Check the URL and API key, then try again.';
+                    }).catch(function (err) {
+                        var detail = (err && (err.message || err.statusText || err.responseText)) || 'unknown error';
+                        q('ActivationResult').textContent = 'Activation failed. Check the URL and API key, then try again. (' + detail + ')';
                     }).finally(function () {
                         Dashboard.hideLoadingMsg();
                     });
