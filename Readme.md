@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="screenshots/logo.png" width="512" alt="Home Page">
+  <img src="screenshots/logo.png" width="125" alt="Home Page">
 </p>
 
 # WokeJellyfinPro
