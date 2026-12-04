@@ -23,3 +23,6 @@ docs/
 # OS files
 Thumbs.db
 .DS_Store
+
+#batch file
+b.bat

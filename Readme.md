@@ -23,7 +23,6 @@ pill with its own colour:
 | Pill | Meaning | Colour |
 | --- | --- | --- |
 | `w6` | Woke Score, 0–10 | Green below 4, amber 4–6.9, red 7 and above |
-| `i8.1` | IMDb critic rating | Green 7 and above, red below 7 |
 | `c7` | Jellyfin community rating | Green 7 and above, red below 7 |
 
 The Woke Score uses its own scale: a **higher** number means more woke content,
@@ -34,11 +33,19 @@ Hovering a badge shows the title, the Woke Score, and the IMDb and Jellyfin
 ratings. Titles with no score data show `N/A` when you enable the unscored
 badge.
 
+<p align="center">
+  <img src="screenshots/jellyfin1.png" width="600" alt="Home Page">
+</p>
+
 ### Wokeometer description
 
 On an item's detail page, the plugin can place a short summary above
 the standard overview. It is a plain-language verdict on the title's woke
 content, so you get the gist without opening anything else.
+
+<p align="center">
+  <img src="screenshots/jellyfin2.png" width="600" alt="Home Page">
+</p>
 
 ### Badges on native clients
 
