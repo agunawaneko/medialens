@@ -29,8 +29,8 @@ The Woke Score uses its own scale: a **higher** number means more woke content,
 so high scores are red and low scores are green. IMDb and community ratings are
 normal review scores, so high is good and shown in green.
 
-Hovering a badge shows the title, the Woke Score, and Jellyfin
-ratings. Titles with no score data show `N/A` when you enable the unscored
+Hovering a badge shows the Woke Score, and Jellyfin ratings. 
+Titles with no score data show `N/A` when you enable the unscored
 badge.
 
 <p align="center">
@@ -79,8 +79,7 @@ Jellyfin serves for that request.
 1. Create an account at <https://wokejelly.nekostash.com/register> (email and
    password).
 2. Enter the 6-digit code sent to your email to verify the account.
-3. Pick a plan at <https://wokejelly.nekostash.com/pricing>. The free plan is
-   enough to start; paid plans add monthly requests and Jellyfin servers.
+3. Pick a plan at <https://wokejelly.nekostash.com/pricing>. 
 4. Open <https://wokejelly.nekostash.com/dashboard/api-keys>, name the key (for
    example "Living room Jellyfin") and click **Create key**.
 5. Copy the key right away — it starts with `jwk_live_` and is shown only once.
