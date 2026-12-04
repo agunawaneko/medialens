@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>Jellyfin.Plugin.WokeJellyfinPro</RootNamespace>
+    <AssemblyName>Jellyfin.Plugin.WokeJellyfinPro</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <Authors>WokeJellyfinPro</Authors>
+    <Description>Subscription-based Woke Score plugin for Jellyfin. Create an account at https://wokejelly.nekostash.com/register (verify the 6-digit email code), pick a plan at https://wokejelly.nekostash.com/pricing, generate a jwk_live_... key at https://wokejelly.nekostash.com/dashboard/api-keys, and paste it into the plugin's Subscription API key setting.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Controller" Version="10.11.5">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Jellyfin.Model" Version="10.11.5">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp" Version="2.88.9">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- The test project lives below this one; keep it out of the plugin assembly. -->
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Configuration\configPage.html" />
+    <EmbeddedResource Include="Configuration\configPage.html" />
+    <None Remove="Web\wokejellyfinpro.js" />
+    <EmbeddedResource Include="Web\wokejellyfinpro.js" />
+  </ItemGroup>
+
+</Project>

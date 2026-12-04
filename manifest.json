@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "9a7f3c21-6b4e-4d2a-8c15-3e6f7b2d9a41",
+    "name": "WokeJellyfinPro",
+    "description": "Subscription-based Woke Score badges for Jellyfin. API keys come from https://wokejelly.nekostash.com: create an account, verify the 6-digit email code, pick a plan, then generate a jwk_live_... key under Dashboard > API keys.",
+    "overview": "Shows Woke Score ratings on posters, item pages and the player using a WokeJellyfinPro subscription and API key. To get a key: 1) Create an account at https://wokejelly.nekostash.com/register and enter the 6-digit code sent to your email. 2) Choose a plan at https://wokejelly.nekostash.com/pricing (the free plan is enough to start). 3) Open https://wokejelly.nekostash.com/dashboard/api-keys, name the key and click Create key. 4) Copy the jwk_live_... key - it is shown only once. 5) Paste it into Dashboard > Plugins > WokeJellyfinPro > Subscription API key and click Save.",
+    "owner": "WokeJellyfinPro",
+    "category": "General",
+    "imageUrl": "",
+    "versions": [
+      {
+        "version": "1.0.0",
+        "changelog": "Initial release: subscription activation, device authentication, quota handling and score badges.",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://example.com/WokeJellyfinPro_1.0.0.zip",
+        "checksum": "",
+        "timestamp": "2026-12-01T00:00:00Z"
+      }
+    ]
+  }
+]

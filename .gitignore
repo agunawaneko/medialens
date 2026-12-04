@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+
+# Tests (not needed for installation)
+tests/
+
+# Internal notes / empty folders
+docs/
+
+# Scratch / draft files
+.readme.md
+*.tmp
+*.bak
+
+# IDE / editor
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS files
+Thumbs.db
+.DS_Store

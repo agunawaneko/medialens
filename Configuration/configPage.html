@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>WokeJellyfinPro</title>
+</head>
+<body>
+    <div id="WokeJellyfinProConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="WokeJellyfinProConfigForm">
+                    <div class="sectionTitleContainer flex align-items-center">
+                        <h2 class="sectionTitle">WokeJellyfinPro</h2>
+                    </div>
+
+                    <div class="verticalSection">
+                        <p class="fieldDescription">
+                            Shows Woke Scores on library posters, item pages and the video player. A WokeJellyfinPro
+                            subscription and API key are required. The key and device credentials stay on the Jellyfin
+                            server and are never sent to the browser.
+                        </p>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Get an API key</h3>
+                        <ol class="fieldDescription" style="padding-left:1.4em;line-height:1.7;">
+                            <li>Create an account at <a href="https://wokejelly.nekostash.com/register" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/register</a> (email and password).</li>
+                            <li>Enter the 6-digit code sent to your email to verify the account.</li>
+                            <li>Pick a plan at <a href="https://wokejelly.nekostash.com/pricing" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/pricing</a>. The free plan is enough to start; paid plans add monthly requests and Jellyfin servers.</li>
+                            <li>Open <a href="https://wokejelly.nekostash.com/dashboard/api-keys" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/dashboard/api-keys</a>, name the key (for example "Living room Jellyfin") and click <strong>Create key</strong>.</li>
+                            <li>Copy the key right away (it starts with <code>jwk_live_</code> and is shown only once), paste it into the field below, then click <strong>Save and activate</strong>.</li>
+                        </ol>
+                        <p class="fieldDescription">Check the key's status and usage at <a href="https://wokejelly.nekostash.com/dashboard" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/dashboard</a>.</p>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Subscription connection</h3>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="SubscriptionApiKey">Subscription API key</label>
+                            <input id="SubscriptionApiKey" name="SubscriptionApiKey" type="password" is="emby-input" autocomplete="off" placeholder="jwk_live_..." />
+                            <div class="fieldDescription" id="ApiKeyState">Create a key in the account dashboard, then paste it here.</div>
+                        </div>
+
+                        <div class="verticalSection">
+                            <div id="ConnectionStatus" class="fieldDescription">Checking connection…</div>
+                            <div id="ConnectionDetails" class="fieldDescription"></div>
+                        </div>
+
+                        <div class="flex align-items-center" style="gap:.6em;flex-wrap:wrap;">
+                            <button id="ActivateButton" is="emby-button" type="button" class="raised button-submit emby-button">
+                                <span>Save and activate</span>
+                            </button>
+                            <button id="ValidateButton" is="emby-button" type="button" class="raised emby-button">
+                                <span>Check subscription</span>
+                            </button>
+                        </div>
+                        <div id="ActivationResult" class="fieldDescription" style="margin-top:.6em;"></div>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Display</h3>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="EnableOnGrid" name="EnableOnGrid" type="checkbox" is="emby-checkbox" />
+                                <span>Show badges on library poster cards</span>
+                            </label>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="EnableWokeDescription" name="EnableWokeDescription" type="checkbox" is="emby-checkbox" />
+                                <span>Show the Wokeometer description above the overview</span>
+                            </label>
+                            <div class="fieldDescription">Adds the Wokeometer TL;DR verdict above the standard overview on item detail pages.</div>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="EnablePosterOverlay" name="EnablePosterOverlay" type="checkbox" is="emby-checkbox" />
+                                <span>Burn the badge into poster images (native clients)</span>
+                            </label>
+                            <div class="fieldDescription">Renders the badge server-side so Android TV, Roku, Swiftfin and Kodi show it.</div>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="OverlayPrimary" name="OverlayPrimary" type="checkbox" is="emby-checkbox" />
+                                <span>Overlay primary (poster) images</span>
+                            </label>
+                            <div class="fieldDescription">Library posters. On by default.</div>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="OverlayThumb" name="OverlayThumb" type="checkbox" is="emby-checkbox" />
+                                <span>Overlay thumbnail images</span>
+                            </label>
+                            <div class="fieldDescription">Episode and item thumbnails. On by default.</div>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="OverlayBackdrop" name="OverlayBackdrop" type="checkbox" is="emby-checkbox" />
+                                <span>Overlay backdrop images</span>
+                            </label>
+                            <div class="fieldDescription">Wide background art. Off by default; backdrops are left untouched unless this is enabled.</div>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="ShowUnscored" name="ShowUnscored" type="checkbox" is="emby-checkbox" />
+                                <span>Show a badge when no score is available</span>
+                            </label>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="ShowImdbScore" name="ShowImdbScore" type="checkbox" is="emby-checkbox" />
+                                <span>Also show community ratings</span>
+                            </label>
+                        </div>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="CardBadgeFontSize">Library card badge size (rem)</label>
+                            <input id="CardBadgeFontSize" name="CardBadgeFontSize" type="number" step="0.01" min="0.5" max="4" value="1" is="emby-input" />
+                            <div class="fieldDescription">Font size of the badge drawn over library posters and thumbnails.</div>
+                        </div>
+
+                        
+                    </div>
+
+                    <div class="verticalSection" style="display:none;">
+                        <h3 class="sectionTitle">Caching and diagnostics</h3>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="CacheMinutes">Score cache (minutes)</label>
+                            <input id="CacheMinutes" name="CacheMinutes" type="number" min="0" max="10080" is="emby-input" />
+                            <div class="fieldDescription">0 disables score caching. Subscription state is cached separately.</div>
+                        </div>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="EntitlementCacheSeconds">Subscription cache (seconds)</label>
+                            <input id="EntitlementCacheSeconds" name="EntitlementCacheSeconds" type="number" min="15" max="3600" is="emby-input" />
+                            <div class="fieldDescription">Short-lived entitlement cache. The backend still validates every score request.</div>
+                        </div>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="RequestTimeoutSeconds">Request timeout (seconds)</label>
+                            <input id="RequestTimeoutSeconds" name="RequestTimeoutSeconds" type="number" min="1" max="60" is="emby-input" />
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="DiagnosticLogging" name="DiagnosticLogging" type="checkbox" is="emby-checkbox" />
+                                <span>Enable diagnostic logging</span>
+                            </label>
+                            <div class="fieldDescription">Logs status codes and error codes, never credentials.</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            (function () {
+                var pluginUniqueId = '9a7f3c21-6b4e-4d2a-8c15-3e6f7b2d9a41';
+                var savedConfig = null;
+
+                function q(id) {
+                    return document.querySelector('#' + id);
+                }
+
+                function field(obj, name) {
+                    if (!obj) return undefined;
+                    if (obj[name] !== undefined) return obj[name];
+                    return obj[name.charAt(0).toUpperCase() + name.slice(1)];
+                }
+
+                function setStatus(data) {
+                    var status = field(data, 'connectionStatus') || 'unconfigured';
+                    var text = 'Status: ' + status;
+                    var planName = field(data, 'planName');
+                    if (planName) {
+                        text += ' · Plan: ' + planName;
+                    }
+                    var quota = field(data, 'quota');
+                    if (quota !== null && quota !== undefined) {
+                        text += ' · Used: ' + (field(data, 'used') || 0) + '/' + quota;
+                    }
+                    q('ConnectionStatus').textContent = text;
+                    var details = [];
+                    var currentPeriodEnd = field(data, 'currentPeriodEnd');
+                    if (currentPeriodEnd) {
+                        details.push('Period ends: ' + new Date(currentPeriodEnd).toLocaleString());
+                    }
+                    var lastValidatedAt = field(data, 'lastValidatedAt');
+                    if (lastValidatedAt) {
+                        details.push('Last checked: ' + new Date(lastValidatedAt).toLocaleString());
+                    }
+                    var lastError = field(data, 'lastError');
+                    if (lastError) {
+                        details.push(lastError);
+                    }
+                    q('ConnectionDetails').textContent = details.join(' · ');
+                    var configured = field(data, 'configured');
+                    q('ApiKeyState').textContent = configured
+                        ? 'A subscription API key is configured. Leave the field empty to keep it.'
+                        : 'Create a key in the account dashboard, then paste it here.';
+
+                }
+
+                function loadStatus() {
+                    ApiClient.ajax({
+                        type: 'GET',
+                        url: ApiClient.getUrl('WokeJellyfinPro/Status'),
+                        dataType: 'json'
+                    }).then(setStatus).catch(function () {
+                        q('ConnectionStatus').textContent = 'Status: unable to load plugin status';
+                    });
+                }
+
+                function saveConfig() {
+                    return ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
+                        config.ScoreApiBaseUrl = 'https://wokejelly.nekostash.com';
+                        config.SubscriptionApiBaseUrl = 'https://wokejelly.nekostash.com';
+                        config.EnableOnGrid = q('EnableOnGrid').checked;
+                        config.EnableWokeDescription = q('EnableWokeDescription').checked;
+                        config.EnablePosterOverlay = q('EnablePosterOverlay').checked;
+                        config.OverlayPrimary = q('OverlayPrimary').checked;
+                        config.OverlayThumb = q('OverlayThumb').checked;
+                        config.OverlayBackdrop = q('OverlayBackdrop').checked;
+                        config.ShowUnscored = q('ShowUnscored').checked;
+                        config.ShowImdbScore = q('ShowImdbScore').checked;
+                        config.CardBadgeFontSize = parseFloat(q('CardBadgeFontSize').value || '1');
+                        config.CacheMinutes = parseInt(q('CacheMinutes').value || '60', 10);
+                        config.EntitlementCacheSeconds = parseInt(q('EntitlementCacheSeconds').value || '300', 10);
+                        config.RequestTimeoutSeconds = parseInt(q('RequestTimeoutSeconds').value || '10', 10);
+                        config.DiagnosticLogging = q('DiagnosticLogging').checked;
+
+                        var key = q('SubscriptionApiKey').value.trim();
+                        if (key) {
+                            config.SubscriptionApiKey = key;
+                        }
+
+                        return ApiClient.updatePluginConfiguration(pluginUniqueId, config).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                            savedConfig = config;
+                            return config;
+                        });
+                    });
+                }
+
+                function activate() {
+                    var key = q('SubscriptionApiKey').value.trim();
+                    Dashboard.showLoadingMsg();
+                    saveConfig().then(function () {
+                        return ApiClient.ajax({
+                            type: 'POST',
+                            url: ApiClient.getUrl('WokeJellyfinPro/Activate'),
+                            contentType: 'application/json',
+                            dataType: 'json',
+                            data: JSON.stringify({ ApiKey: key || undefined })
+                        });
+                    }).then(function (result) {
+                        q('SubscriptionApiKey').value = '';
+                        var ok = result && (result.success === true || result.Success === true);
+                        var msg = result && (result.message || result.Message);
+                        var err = result && (result.error || result.Error);
+                        q('ActivationResult').textContent = ok
+                            ? 'Activated. ' + (msg || '')
+                            : 'Activation failed: ' + (msg || err || 'unknown error');
+                        loadStatus();
+                    }).catch(function () {
+                        q('ActivationResult').textContent = 'Activation failed. Check the URL and API key, then try again.';
+                    }).finally(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                }
+
+                function validate() {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.ajax({
+                        type: 'POST',
+                        url: ApiClient.getUrl('WokeJellyfinPro/Validate'),
+                        dataType: 'json'
+                    }).then(function (result) {
+                        var valid = result && (result.valid === true || result.Valid === true);
+                        var ok = !!valid;
+                        if (ok) {
+                            q('ActivationResult').textContent = 'Subscription is valid.';
+                        } else {
+                            var detail = (result && (result.message || result.Message || result.error || result.Error || result.connectionStatus || result.ConnectionStatus)) || 'unknown error';
+                            q('ActivationResult').textContent = 'Subscription check failed: ' + detail;
+                        }
+                        loadStatus();
+                    }).catch(function (err) {
+                        var detail = (err && (err.message || err.statusText || err.responseText)) || 'Subscription check failed.';
+                        q('ActivationResult').textContent = 'Subscription check failed: ' + detail;
+                    }).finally(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                }
+
+                q('WokeJellyfinProConfigPage').addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
+                        q('EnableOnGrid').checked = config.EnableOnGrid !== false;
+                        q('EnableWokeDescription').checked = config.EnableWokeDescription !== false;
+                        q('EnablePosterOverlay').checked = config.EnablePosterOverlay !== false;
+                        q('OverlayPrimary').checked = config.OverlayPrimary !== false;
+                        q('OverlayThumb').checked = config.OverlayThumb !== false;
+                        q('OverlayBackdrop').checked = !!config.OverlayBackdrop;
+                        q('ShowUnscored').checked = !!config.ShowUnscored;
+                        q('ShowImdbScore').checked = !!config.ShowImdbScore;
+                        q('CardBadgeFontSize').value = config.CardBadgeFontSize || 1;
+                        q('CacheMinutes').value = config.CacheMinutes;
+                        q('EntitlementCacheSeconds').value = config.EntitlementCacheSeconds || 300;
+                        q('RequestTimeoutSeconds').value = config.RequestTimeoutSeconds || 10;
+                        q('DiagnosticLogging').checked = !!config.DiagnosticLogging;
+                        q('SubscriptionApiKey').value = '';
+                        loadStatus();
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                q('ActivateButton').addEventListener('click', function (event) {
+                    event.preventDefault();
+                    activate();
+                    return false;
+                });
+
+                q('ValidateButton').addEventListener('click', function (event) {
+                    event.preventDefault();
+                    validate();
+                    return false;
+                });
+
+                q('WokeJellyfinProConfigForm').addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    saveConfig().then(function () {
+                        loadStatus();
+                    }).finally(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                    return false;
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>
