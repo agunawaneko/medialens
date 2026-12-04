@@ -287,6 +287,13 @@
                 }
 
                 function validate() {
+                    var key = q('SubscriptionApiKey').value.trim();
+                    if (key) {
+                        // A freshly pasted key must be saved and activated before
+                        // it can be validated; otherwise the server stays unregistered.
+                        activate();
+                        return;
+                    }
                     Dashboard.showLoadingMsg();
                     ApiClient.ajax({
                         type: 'POST',
