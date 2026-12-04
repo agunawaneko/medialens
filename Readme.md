@@ -90,7 +90,7 @@ separate key for each of them.
 
 ## Installation
 
-1. Copy `wokejellyfinpro.dll`,'logo.png', and 'meta.json' into
+1. Copy `wokejellyfinpro.dll`,`logo.png` and `meta.json` into
    `<jellyfin-config>/plugins/WokeJellyfinPro/`.
 2. Restart Jellyfin.
 3. Open **Dashboard → Plugins → WokeJellyfinPro**.
