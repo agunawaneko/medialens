@@ -29,7 +29,7 @@ The Woke Score uses its own scale: a **higher** number means more woke content,
 so high scores are red and low scores are green. IMDb and community ratings are
 normal review scores, so high is good and shown in green.
 
-Hovering a badge shows the title, the Woke Score, and the IMDb and Jellyfin
+Hovering a badge shows the title, the Woke Score, and Jellyfin
 ratings. Titles with no score data show `N/A` when you enable the unscored
 badge.
 
@@ -49,9 +49,9 @@ content, so you get the gist without opening anything else.
 
 ### Badges on native clients
 
-Android TV, Roku, Swiftfin, Kodi and other native clients do not run the Jellyfin
-web interface, so they cannot display injected badges. For those clients the
-plugin can **burn the badge into the image itself**, server-side:
+This plugin works by burning the badge directly into the image server-side, 
+ensuring it is displayed correctly across all clients, 
+including Android TV, Roku, and other native apps.:
 
 - Primary (poster) images — on by default
 - Thumbnail images — on by default
