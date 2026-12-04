@@ -9,6 +9,14 @@
     "imageUrl": "",
     "versions": [
       {
+        "version": "1.0.1",
+        "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://example.com/WokeJellyfinPro_1.0.1.zip",
+        "checksum": "",
+        "timestamp": "2026-12-05T00:00:00Z"
+      },
+      {
         "version": "1.0.0",
         "changelog": "Initial release: subscription activation, device authentication, quota handling and score badges.",
         "targetAbi": "10.11.0.0",

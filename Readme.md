@@ -121,6 +121,26 @@ validation time. **Check subscription** re-validates at any time without saving.
 - Score cache duration, subscription cache duration, request timeout
 - Diagnostic logging (status codes and error codes only, never credentials)
 
+### Trial API key
+
+A self-service, one-time **Basic** trial API key is available to any signed-in
+user, so a Jellyfin server can be evaluated before purchasing a subscription.
+
+- **How to request:** open the dashboard **API Keys** page (`/dashboard/api-keys`)
+  and click **Generate trial key** (or an admin can create one for a user from
+  `/admin/trials`). Each user account may generate a trial key only once; the
+  key is counted even if it is later revoked, so deleting and recreating a key
+  does not reset eligibility (`TRIAL_KEY_ALREADY_EXISTS`).
+- **Entitlement:** the trial grants the **Trial** plan for **14 days**. The
+  14-day window starts on the key's **first use** (server registration / first
+  API call), not at generation time; until then the key shows "14 days on first
+  use". Admins may extend an active or expired trial by additional days from
+  `/admin/trials`.
+- **Usage limit:** every trial key is capped at **50 API requests** for its
+  trial billing period.
+- **Lifecycle:** when the 14 days (or any admin extension) elapse, the
+  entitlement becomes `EXPIRED` and further requests are rejected.
+
 ## Your data
 
 The API key and the device credentials stay on the Jellyfin server. They are

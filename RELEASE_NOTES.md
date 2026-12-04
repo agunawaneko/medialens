@@ -1,4 +1,13 @@
-# WokeJellyfinPro 1.0.0 — Release Notes
+# WokeJellyfinPro 1.0.1 — Release Notes
+
+Update release adding trial license support.
+
+## What's new
+
+- Addition of trial license: the plugin settings page now explains the free one-time Basic trial API key (14 days from first use, 50 requests, one per account and per Jellyfin server).
+- Documentation updates for trial availability, entitlement and limitations (README).
+
+## 1.0.0 — Release Notes
 
 Initial release of the subscription-backed Woke Score plugin for Jellyfin 10.11.x.
 
