@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="screenshots/logo.jpg" width="512" alt="Home Page">
+  <img src="screenshots/logo.png" width="512" alt="Home Page">
 </p>
 
 # WokeJellyfinPro
@@ -90,7 +90,7 @@ separate key for each of them.
 
 ## Installation
 
-1. Copy `Jellyfin.Plugin.WokeJellyfinPro.dll` into
+1. Copy `wokejellyfinpro.dll`,'logo.png', and 'meta.json' into
    `<jellyfin-config>/plugins/WokeJellyfinPro/`.
 2. Restart Jellyfin.
 3. Open **Dashboard → Plugins → WokeJellyfinPro**.
