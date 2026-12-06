@@ -9,11 +9,11 @@
     "imageUrl": "https://raw.githubusercontent.com/agunawaneko/wokejellyfin/main/logo.png",
     "versions": [
       {
-        "version": "1.0.2",
+        "version": "1.0.2.0",
         "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
         "targetAbi": "10.11.0.0",
-        "sourceUrl": "https://github.com/agunawaneko/wokejellyfin/releases/download/v.1.0.2/wokejellyfinpro_1.0.2.zip",
-        "checksum": "12f749e3c778d7191cb308a871ad3762",
+        "sourceUrl": "https://github.com/agunawaneko/wokejellyfin/releases/download/v.1.0.2/wokejellyfinpro_1.0.2.0.zip",
+        "checksum": "4467b7a07fe3b7eedc2a7a5da4a3b23f",
         "timestamp": "2026-12-05T00:00:00Z"
       },
       {
