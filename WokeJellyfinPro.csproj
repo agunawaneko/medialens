@@ -6,7 +6,7 @@
     <AssemblyName>Jellyfin.Plugin.WokeJellyfinPro</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Nullable>enable</Nullable>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>WokeJellyfinPro</Authors>
     <Description>Subscription-based Woke Score plugin for Jellyfin. Create an account at https://wokejelly.nekostash.com/register (verify the 6-digit email code), pick a plan at https://wokejelly.nekostash.com/pricing, generate a jwk_live_... key at https://wokejelly.nekostash.com/dashboard/api-keys, and paste it into the plugin's Subscription API key setting.</Description>
   </PropertyGroup>

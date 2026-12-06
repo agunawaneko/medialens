@@ -1,4 +1,4 @@
-# WokeJellyfinPro 1.0.1 — Release Notes
+# WokeJellyfinPro 1.0.2 — Release Notes
 
 Update release adding trial license support.
 
