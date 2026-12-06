@@ -105,7 +105,7 @@ public class WokeJellyfinProController : ControllerBase
             EnableOnPlayer = false,
             EnableOnItemDetails = false,
             EnableOnGrid = config?.EnableOnGrid ?? true,
-            EnableWokeDescription = config?.EnableWokeDescription ?? true,
+            EnableWokeDescription = config?.EnableWokeDescription ?? false,
             ShowUnscored = config?.ShowUnscored ?? false,
             ShowImdbScore = config?.ShowImdbScore ?? false,
             CardBadgeFontSize = config?.CardBadgeFontSize > 0 ? config.CardBadgeFontSize : 1,

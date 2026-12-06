@@ -156,6 +156,10 @@ public sealed class WokeScoreService : IWokeScoreService
                     ProviderId = providerId,
                     Reason = "not_found"
                 };
+                if (!config.EnableWokeDescription)
+                {
+                    await _overviewService.RevertAsync(item, cancellationToken).ConfigureAwait(false);
+                }
                 Cache(cacheKey, notFound, cacheMinutes);
                 return notFound;
             }

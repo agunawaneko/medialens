@@ -25,7 +25,7 @@ public class PluginConfiguration : BasePluginConfiguration
         EnableOnPlayer = false;
         EnableOnItemDetails = false;
         EnableOnGrid = true;
-        EnableWokeDescription = true;
+        EnableWokeDescription = false;
         EnablePosterOverlay = true;
         OverlayPrimary = true;
         OverlayThumb = true;

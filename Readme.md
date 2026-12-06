@@ -37,7 +37,7 @@ badge.
   <img src="screenshots/jellyfin1.png" width="600" alt="Home Page">
 </p>
 
-### Woke description (webviewer only)
+### Woke description (Beta)
 
 On an item's detail page, the plugin can place a short summary above
 the standard overview. It is a plain-language verdict on the title's woke

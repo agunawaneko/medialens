@@ -323,7 +323,7 @@
                     Dashboard.showLoadingMsg();
                     ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
                         q('EnableOnGrid').checked = config.EnableOnGrid !== false;
-                        q('EnableWokeDescription').checked = config.EnableWokeDescription !== false;
+                        q('EnableWokeDescription').checked = config.EnableWokeDescription === true;
                         q('EnablePosterOverlay').checked = config.EnablePosterOverlay !== false;
                         q('OverlayPrimary').checked = config.OverlayPrimary !== false;
                         q('OverlayThumb').checked = config.OverlayThumb !== false;

@@ -22,7 +22,7 @@
         enableOnPlayer: false,
         enableOnItemDetails: false,
         enableOnGrid: true,
-        enableWokeDescription: true,
+        enableWokeDescription: false,
         showUnscored: false,
         showImdbScore: false,
         cardBadgeFontSize: 1,
@@ -286,7 +286,7 @@
             config.enableOnPlayer = field(data, 'enableOnPlayer') === true;
             config.enableOnItemDetails = field(data, 'enableOnItemDetails') === true;
             config.enableOnGrid = field(data, 'enableOnGrid') !== false;
-            config.enableWokeDescription = field(data, 'enableWokeDescription') !== false;
+            config.enableWokeDescription = field(data, 'enableWokeDescription') === true;
             config.showUnscored = !!field(data, 'showUnscored');
             config.showImdbScore = !!field(data, 'showImdbScore');
             var size = field(data, 'cardBadgeFontSize');
