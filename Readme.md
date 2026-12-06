@@ -100,8 +100,7 @@ separate key for each of them.
    https://raw.githubusercontent.com/agunawaneko/wokejellyfin/main/manifest.json
    ```
 
-   Use the `raw.githubusercontent.com` URL above. The `github.com/.../blob/...`
-   page URL does **not** work because it returns HTML instead of the manifest JSON.
+   
 5. Click **Save**, then open the **Catalog** tab and refresh.
 6. Find **WokeJellyfinPro**, install it, and restart Jellyfin.
 7. Open **Dashboard → Plugins → WokeJellyfinPro**, paste your `jwk_live_...` key
