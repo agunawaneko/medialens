@@ -436,6 +436,15 @@
             return;
         }
 
+        // The plugin also writes the woke description into the item's overview
+        // metadata, so skip the extra block when the overview already shows it.
+        var overviewText = (overview.textContent || '').replace(/\s+/g, ' ').trim();
+        var wanted = text.replace(/\s+/g, ' ').trim();
+        if (overviewText.indexOf(wanted) !== -1) {
+            removeWokeDescription();
+            return;
+        }
+
         removeWokeDescription();
         var block = document.createElement('div');
         block.id = WOKE_DESC_ID;

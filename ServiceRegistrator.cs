@@ -23,6 +23,7 @@ public class ServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddSingleton<IInstallationIdentityService, InstallationIdentityService>();
         serviceCollection.AddSingleton<ISubscriptionService, SubscriptionService>();
         serviceCollection.AddSingleton<IWokeScoreService, WokeScoreService>();
+        serviceCollection.AddSingleton<IWokeOverviewService, WokeOverviewService>();
         serviceCollection.AddSingleton<IImageOverlayService, ImageOverlayService>();
         serviceCollection.AddSingleton<IImageCacheService, ImageCacheService>();
         serviceCollection.AddSingleton<Microsoft.AspNetCore.Hosting.IStartupFilter, WokeJellyfinProImageStartupFilter>();

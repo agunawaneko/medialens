@@ -28,6 +28,7 @@ public sealed class WokeScoreService : IWokeScoreService
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ISubscriptionService _subscriptionService;
     private readonly IInstallationIdentityService _identityService;
+    private readonly IWokeOverviewService _overviewService;
     private readonly ILogger<WokeScoreService> _logger;
 
     /// <summary>
@@ -37,18 +38,21 @@ public sealed class WokeScoreService : IWokeScoreService
     /// <param name="httpClientFactory">HTTP client factory.</param>
     /// <param name="subscriptionService">Subscription service.</param>
     /// <param name="identityService">Installation identity.</param>
+    /// <param name="overviewService">Overview writer.</param>
     /// <param name="logger">Logger.</param>
     public WokeScoreService(
         ILibraryManager libraryManager,
         IHttpClientFactory httpClientFactory,
         ISubscriptionService subscriptionService,
         IInstallationIdentityService identityService,
+        IWokeOverviewService overviewService,
         ILogger<WokeScoreService> logger)
     {
         _libraryManager = libraryManager;
         _httpClientFactory = httpClientFactory;
         _subscriptionService = subscriptionService;
         _identityService = identityService;
+        _overviewService = overviewService;
         _logger = logger;
     }
 
@@ -115,7 +119,9 @@ public sealed class WokeScoreService : IWokeScoreService
         var cacheMinutes = Math.Max(0, config.CacheMinutes);
         if (cacheMinutes > 0 && ScoreCache.TryGetValue(cacheKey, out var cached) && cached.ExpiresAtUtc > DateTimeOffset.UtcNow)
         {
-            return cached.Response with { ItemId = itemId, Cached = true, CommunityRating = communityRating };
+            var cachedResponse = cached.Response with { ItemId = itemId, Cached = true, CommunityRating = communityRating };
+            await _overviewService.ApplyAsync(item, cachedResponse.Description, cancellationToken).ConfigureAwait(false);
+            return cachedResponse;
         }
 
         var identity = await _identityService.GetOrCreateAsync(cancellationToken).ConfigureAwait(false);
@@ -198,6 +204,7 @@ public sealed class WokeScoreService : IWokeScoreService
                 SourceUrl = BuildSourceUrl(baseUrl, GetString(root, "imdb_id"))
             };
 
+            await _overviewService.ApplyAsync(item, scoreResponse.Description, cancellationToken).ConfigureAwait(false);
             Cache(cacheKey, scoreResponse, cacheMinutes);
             return scoreResponse;
         }
