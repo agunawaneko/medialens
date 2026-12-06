@@ -74,19 +74,6 @@ Jellyfin serves for that request.
 - A WokeJellyfinPro account with an active plan
 - One API key per Jellyfin server
 
-## Getting an API key
-
-1. Create an account at <https://wokejelly.nekostash.com/register> (email and
-   password).
-2. Enter the 6-digit code sent to your email to verify the account.
-3. Pick a plan at <https://wokejelly.nekostash.com/pricing>. 
-4. Open <https://wokejelly.nekostash.com/dashboard/api-keys>, name the key (for
-   example "Living room Jellyfin") and click **Create key**.
-5. Copy the key right away — it starts with `jwk_live_` and is shown only once.
-
-Each key is bound to one Jellyfin server. If you run several servers, create a
-separate key for each of them.
-
 ## Installation
 
 ### Install from a Jellyfin repository (recommended)
@@ -139,6 +126,19 @@ validation time. **Check subscription** re-validates at any time without saving.
 
 - Score cache duration, subscription cache duration, request timeout
 - Diagnostic logging (status codes and error codes only, never credentials)
+
+## Getting an API key
+
+1. Create an account at <https://wokejelly.nekostash.com/register> (email and
+   password).
+2. Enter the 6-digit code sent to your email to verify the account.
+3. Pick a plan at <https://wokejelly.nekostash.com/pricing>. 
+4. Open <https://wokejelly.nekostash.com/dashboard/api-keys>, name the key (for
+   example "Living room Jellyfin") and click **Create key**.
+5. Copy the key right away — it starts with `jwk_live_` and is shown only once.
+
+Each key is bound to one Jellyfin server. If you run several servers, create a
+separate key for each of them.
 
 ### Trial API key
 
