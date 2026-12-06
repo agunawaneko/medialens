@@ -26,7 +26,7 @@ pill with its own colour:
 | `c7` | Jellyfin community rating | Green 7 and above, red below 7 |
 
 The Woke Score uses its own scale: a **higher** number means more woke content,
-so high scores are red and low scores are green. IMDb and community ratings are
+so high scores are red and low scores are green. Community ratings are
 normal review scores, so high is good and shown in green.
 
 Hovering a badge shows the Woke Score, and Jellyfin ratings. 
