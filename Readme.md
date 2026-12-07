@@ -64,8 +64,8 @@ once per image.
 ## Where the scores come from
 
 Scores are fetched from the WokeJellyfinPro service and cached on your Jellyfin
-server. Nothing is scraped or generated on your machine, and no library metadata
-is modified. The optional burned-in overlays only change the image bytes that
+server. Nothing is scraped or generated on your machine. 
+The optional burned-in overlays only change the image bytes that
 Jellyfin serves for that request.
 
 ## Requirements
