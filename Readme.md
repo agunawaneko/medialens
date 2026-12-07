@@ -145,7 +145,7 @@ separate key for each of them.
 A self-service, one-time trial API key is available to any signed-in
 user, so the plugin can be evaluated before purchasing a subscription.
 
-- **How to request:** open the dashboard **API Keys** page (`/dashboard/api-keys`)
+- **How to request:** open the dashboard **API Keys** page 
   and click **Generate trial key** . 
   Each user account may generate a trial key only once; the
   key is counted even if it is later revoked, so deleting and recreating a key
@@ -153,11 +153,10 @@ user, so the plugin can be evaluated before purchasing a subscription.
 - **Entitlement:** the trial grants the **Trial** plan for **14 days**. The
   14-day window starts on the key's **first use** (server registration / first
   API call), not at generation time; until then the key shows "14 days on first
-  use". Admins may extend an active or expired trial by additional days from
-  `/admin/trials`.
+  use".
 - **Usage limit:** every trial key is capped at **50 API requests** for its
   trial billing period.
-- **Lifecycle:** when the 14 days (or any admin extension) elapse, the
+- **Lifecycle:** when the 14 days elapse, the
   entitlement becomes `EXPIRED` and further requests are rejected.
 
 ## Your data
