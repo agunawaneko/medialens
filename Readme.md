@@ -115,7 +115,7 @@ validation time. **Check subscription** re-validates at any time without saving.
 **Display**
 
 - Badges on library poster cards
-- Wokeometer description above the overview
+- Wokeometer description above the overview (beta)
 - Burn the badge into poster images (native clients)
 - Overlay primary images, overlay thumbnails, overlay backdrops
 - Show a badge for unscored titles
@@ -142,8 +142,8 @@ separate key for each of them.
 
 ### Trial API key
 
-A self-service, one-time **Basic** trial API key is available to any signed-in
-user, so a Jellyfin server can be evaluated before purchasing a subscription.
+A self-service, one-time trial API key is available to any signed-in
+user, so the plugin can be evaluated before purchasing a subscription.
 
 - **How to request:** open the dashboard **API Keys** page (`/dashboard/api-keys`)
   and click **Generate trial key** (or an admin can create one for a user from
