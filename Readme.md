@@ -146,8 +146,8 @@ A self-service, one-time trial API key is available to any signed-in
 user, so the plugin can be evaluated before purchasing a subscription.
 
 - **How to request:** open the dashboard **API Keys** page (`/dashboard/api-keys`)
-  and click **Generate trial key** (or an admin can create one for a user from
-  `/admin/trials`). Each user account may generate a trial key only once; the
+  and click **Generate trial key** . 
+  Each user account may generate a trial key only once; the
   key is counted even if it is later revoked, so deleting and recreating a key
   does not reset eligibility (`TRIAL_KEY_ALREADY_EXISTS`).
 - **Entitlement:** the trial grants the **Trial** plan for **14 days**. The
