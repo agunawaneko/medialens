@@ -84,7 +84,7 @@ Jellyfin serves for that request.
 4. Paste the repository URL:
 
    ```
-   https://raw.githubusercontent.com/agunawaneko/wokejellyfin/main/manifest.json
+   https://raw.githubusercontent.com/agunawaneko/medialens/main/manifest.json
    ```
 
    
