@@ -9,7 +9,7 @@
   "category": "General",
   "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
   "targetAbi": "10.11.0.0",
-  "timestamp": "2026-12-05T00:00:00Z",
+  "timestamp": "2026-12-08T06:32:14Z",
   "status": "Active",
   "autoUpdate": true,
   "imagePath": "/var/lib/jellyfin/plugins/MediaLens_1.0.2.0/logo.png"
