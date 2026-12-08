@@ -6,15 +6,15 @@
     "overview": "Shows Woke Score ratings on posters, item pages and the player using a MediaLens subscription and API key. To get a key: 1) Create an account at https://medialens.nekostash.com/register and enter the 6-digit code sent to your email. 2) Choose a plan at https://medialens.nekostash.com/pricing (the free plan is enough to start). 3) Open https://medialens.nekostash.com/dashboard/api-keys, name the key and click Create key. 4) Copy the jwk_live_... key - it is shown only once. 5) Paste it into Dashboard > Plugins > MediaLens > Subscription API key and click Save.",
     "owner": "MediaLens",
     "category": "General",
-    "imageUrl": "https://raw.githubusercontent.com/agunawaneko/medialens/main/logo.png",
+    "imageUrl": "https://raw.githubusercontent.com/agunawaneko/medialens/main/medialens.jpg",
     "versions": [
       {
         "version": "1.0.2.0",
         "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/agunawaneko/medialens/releases/download/1.0.2.0/medialens_1.0.2.0.zip",
-        "checksum": "477f6aa8c084ab4bfb2dee7928a61117",
-        "timestamp": "2026-12-08T06:32:14Z"
+        "checksum": "91b8c9eacbe56d2647e4c4c574a3207d",
+        "timestamp": "2026-12-08T06:33:52Z"
       }
     ]
   }
