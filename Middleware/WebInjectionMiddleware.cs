@@ -4,16 +4,16 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Middleware;
+namespace Jellyfin.Plugin.MediaLens.Middleware;
 
 /// <summary>
-/// Injects the WokeJellyfinPro browser script into Jellyfin Web's index page.
+/// Injects the MediaLens browser script into Jellyfin Web's index page.
 /// Served locally by the plugin, so no external file transformation plugin is
 /// needed. The script only calls authenticated plugin endpoints.
 /// </summary>
 public sealed class WebInjectionMiddleware
 {
-    private const string ScriptMarker = "WokeJellyfinPro/ClientScript";
+    private const string ScriptMarker = "MediaLens/ClientScript";
     private readonly RequestDelegate _next;
 
     /// <summary>
@@ -107,7 +107,7 @@ public sealed class WebInjectionMiddleware
         }
 
         var basePath = context.Request.PathBase.HasValue ? context.Request.PathBase.Value : string.Empty;
-        var scriptUrl = $"{basePath}/WokeJellyfinPro/ClientScript";
+        var scriptUrl = $"{basePath}/MediaLens/ClientScript";
         var tag = $"<script src=\"{scriptUrl}\" defer></script>";
 
         var closingIndex = html.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase);

@@ -1,10 +1,10 @@
-using Jellyfin.Plugin.WokeJellyfinPro.Middleware;
-using Jellyfin.Plugin.WokeJellyfinPro.Services;
+using Jellyfin.Plugin.MediaLens.Middleware;
+using Jellyfin.Plugin.MediaLens.Services;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Plugins;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro;
+namespace Jellyfin.Plugin.MediaLens;
 
 /// <summary>
 /// Registers plugin services.
@@ -12,9 +12,9 @@ namespace Jellyfin.Plugin.WokeJellyfinPro;
 public class ServiceRegistrator : IPluginServiceRegistrator
 {
     /// <summary>
-    /// Name of the HTTP client used for all WokeJellyfinPro requests.
+    /// Name of the HTTP client used for all MediaLens requests.
     /// </summary>
-    public const string HttpClientName = "WokeJellyfinPro";
+    public const string HttpClientName = "MediaLens";
 
     /// <inheritdoc />
     public void RegisterServices(IServiceCollection serviceCollection, IServerApplicationHost applicationHost)
@@ -26,6 +26,6 @@ public class ServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddSingleton<IWokeOverviewService, WokeOverviewService>();
         serviceCollection.AddSingleton<IImageOverlayService, ImageOverlayService>();
         serviceCollection.AddSingleton<IImageCacheService, ImageCacheService>();
-        serviceCollection.AddSingleton<Microsoft.AspNetCore.Hosting.IStartupFilter, WokeJellyfinProImageStartupFilter>();
+        serviceCollection.AddSingleton<Microsoft.AspNetCore.Hosting.IStartupFilter, MediaLensImageStartupFilter>();
     }
 }

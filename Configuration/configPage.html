@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>WokeJellyfinPro</title>
+    <title>MediaLens</title>
 </head>
 <body>
-    <div id="WokeJellyfinProConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <div id="MediaLensConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
         <div data-role="content">
             <div class="content-primary">
-                <form id="WokeJellyfinProConfigForm">
+                <form id="MediaLensConfigForm">
                     <div class="sectionTitleContainer flex align-items-center">
-                        <h2 class="sectionTitle">WokeJellyfinPro</h2>
+                        <h2 class="sectionTitle">MediaLens</h2>
                     </div>
 
                     <div class="verticalSection">
                         <p class="fieldDescription">
-                            Shows Woke Scores on library posters, item pages and the video player. A WokeJellyfinPro
+                            Shows Woke Scores on library posters, item pages and the video player. A MediaLens
                             subscription and API key are required. The key and device credentials stay on the Jellyfin
                             server and are never sent to the browser.
                         </p>
@@ -24,13 +24,13 @@
                     <div class="verticalSection">
                         <h3 class="sectionTitle">Get an API key</h3>
                         <ol class="fieldDescription" style="padding-left:1.4em;line-height:1.7;">
-                            <li>Create an account at <a href="https://wokejelly.nekostash.com/register" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/register</a> (email and password).</li>
+                            <li>Create an account at <a href="https://medialens.nekostash.com/register" target="_blank" rel="noopener noreferrer">medialens.nekostash.com/register</a> (email and password).</li>
                             <li>Enter the 6-digit code sent to your email to verify the account.</li>
-                            <li>Pick a plan at <a href="https://wokejelly.nekostash.com/pricing" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/pricing</a>. The free plan is enough to start; paid plans add monthly requests and Jellyfin servers.</li>
-                            <li>Open <a href="https://wokejelly.nekostash.com/dashboard/api-keys" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/dashboard/api-keys</a>, name the key (for example "Living room Jellyfin") and click <strong>Create key</strong>.</li>
+                            <li>Pick a plan at <a href="https://medialens.nekostash.com/pricing" target="_blank" rel="noopener noreferrer">medialens.nekostash.com/pricing</a>. The free plan is enough to start; paid plans add monthly requests and Jellyfin servers.</li>
+                            <li>Open <a href="https://medialens.nekostash.com/dashboard/api-keys" target="_blank" rel="noopener noreferrer">medialens.nekostash.com/dashboard/api-keys</a>, name the key (for example "Living room Jellyfin") and click <strong>Create key</strong>.</li>
                             <li>Copy the key right away (it starts with <code>jwk_live_</code> and is shown only once), paste it into the field below, then click <strong>Save and activate</strong>.</li>
                         </ol>
-                        <p class="fieldDescription">Check the key's status and usage at <a href="https://wokejelly.nekostash.com/dashboard" target="_blank" rel="noopener noreferrer">wokejelly.nekostash.com/dashboard</a>.</p>
+                        <p class="fieldDescription">Check the key's status and usage at <a href="https://medialens.nekostash.com/dashboard" target="_blank" rel="noopener noreferrer">medialens.nekostash.com/dashboard</a>.</p>
                         <p class="fieldDescription"><strong>No subscription yet?</strong> A free one-time <strong>Basic trial</strong> API key is available from the dashboard's API Keys page: 14 days of access (starting on first use) and 50 API requests. Each account may generate a trial key only once, and a trial may be activated on a given Jellyfin server only once.</p>
                     </div>
 
@@ -221,7 +221,7 @@
                 function loadStatus() {
                     ApiClient.ajax({
                         type: 'GET',
-                        url: ApiClient.getUrl('WokeJellyfinPro/Status'),
+                        url: ApiClient.getUrl('MediaLens/Status'),
                         dataType: 'json'
                     }).then(setStatus).catch(function (err) {
                         var detail = (err && (err.message || err.statusText || err.responseText)) || 'unknown error';
@@ -231,8 +231,8 @@
 
                 function saveConfig() {
                     return ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
-                        config.ScoreApiBaseUrl = 'https://wokejelly.nekostash.com';
-                        config.SubscriptionApiBaseUrl = 'https://wokejelly.nekostash.com';
+                        config.ScoreApiBaseUrl = 'https://medialens.nekostash.com';
+                        config.SubscriptionApiBaseUrl = 'https://medialens.nekostash.com';
                         config.EnableOnGrid = q('EnableOnGrid').checked;
                         config.EnableWokeDescription = q('EnableWokeDescription').checked;
                         config.EnablePosterOverlay = q('EnablePosterOverlay').checked;
@@ -266,7 +266,7 @@
                     saveConfig().then(function () {
                         return ApiClient.ajax({
                             type: 'POST',
-                            url: ApiClient.getUrl('WokeJellyfinPro/Activate'),
+                            url: ApiClient.getUrl('MediaLens/Activate'),
                             contentType: 'application/json',
                             dataType: 'json',
                             data: JSON.stringify({ ApiKey: key || undefined })
@@ -299,7 +299,7 @@
                     Dashboard.showLoadingMsg();
                     ApiClient.ajax({
                         type: 'POST',
-                        url: ApiClient.getUrl('WokeJellyfinPro/Validate'),
+                        url: ApiClient.getUrl('MediaLens/Validate'),
                         dataType: 'json'
                     }).then(function (result) {
                         var valid = result && (result.valid === true || result.Valid === true);
@@ -319,7 +319,7 @@
                     });
                 }
 
-                q('WokeJellyfinProConfigPage').addEventListener('pageshow', function () {
+                q('MediaLensConfigPage').addEventListener('pageshow', function () {
                     Dashboard.showLoadingMsg();
                     ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
                         q('EnableOnGrid').checked = config.EnableOnGrid !== false;
@@ -353,7 +353,7 @@
                     return false;
                 });
 
-                q('WokeJellyfinProConfigForm').addEventListener('submit', function (event) {
+                q('MediaLensConfigForm').addEventListener('submit', function (event) {
                     event.preventDefault();
                     Dashboard.showLoadingMsg();
                     saveConfig().then(function () {

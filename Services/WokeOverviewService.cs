@@ -2,13 +2,13 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Jellyfin.Plugin.WokeJellyfinPro;
+using Jellyfin.Plugin.MediaLens;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Model.Entities;
 using Microsoft.Extensions.Logging;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Stores the woke description at the top of the item's custom overview

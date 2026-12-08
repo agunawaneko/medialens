@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Subscription backend client with short-lived entitlement caching, exponential
@@ -131,7 +131,7 @@ public sealed class SubscriptionService : ISubscriptionService
 
         UpdateState(snapshot.Entitled ? "active" : "subscription_inactive", string.Empty, snapshot.Entitled, snapshot.PlanName);
         _logger.LogInformation(
-            "WokeJellyfinPro activated server {ServerId} on plan {Plan} (entitled: {Entitled})",
+            "MediaLens activated server {ServerId} on plan {Plan} (entitled: {Entitled})",
             config.ServerId,
             snapshot.PlanName,
             snapshot.Entitled);
@@ -357,7 +357,7 @@ public sealed class SubscriptionService : ISubscriptionService
                     });
                 }
 
-                _logger.LogDebug("WokeJellyfinPro request returned {StatusCode}; retrying", (int)response.StatusCode);
+                _logger.LogDebug("MediaLens request returned {StatusCode}; retrying", (int)response.StatusCode);
                 await DelayAsync(attempt, response.Headers.RetryAfter?.Delta, cancellationToken).ConfigureAwait(false);
             }
             catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
@@ -371,7 +371,7 @@ public sealed class SubscriptionService : ISubscriptionService
             }
             catch (HttpRequestException ex)
             {
-                _logger.LogWarning("WokeJellyfinPro API request failed: {Message}", ex.Message);
+                _logger.LogWarning("MediaLens API request failed: {Message}", ex.Message);
                 if (attempt == MaxAttempts)
                 {
                     return Unavailable();
@@ -519,7 +519,7 @@ public sealed class SubscriptionService : ISubscriptionService
 
     private static string SubscriptionBaseUrl(PluginConfiguration config)
     {
-        return "https://wokejelly.nekostash.com";
+        return "https://medialens.nekostash.com";
     }
 
     private static string StatusFor(PluginErrorCode code)
@@ -582,7 +582,7 @@ public sealed class SubscriptionService : ISubscriptionService
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "WokeJellyfinPro could not persist connection state");
+            _logger.LogDebug(ex, "MediaLens could not persist connection state");
         }
     }
 

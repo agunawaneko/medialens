@@ -6,10 +6,10 @@ using MediaBrowser.Common.Plugins;
 using MediaBrowser.Model.Plugins;
 using MediaBrowser.Model.Serialization;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro;
+namespace Jellyfin.Plugin.MediaLens;
 
 /// <summary>
-/// WokeJellyfinPro: a subscription-backed Woke Score plugin. This project is
+/// MediaLens: a subscription-backed Woke Score plugin. This project is
 /// independent of Jellyfin.Plugin.WokeMeter and keeps its own identity.
 /// </summary>
 public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
@@ -31,7 +31,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     }
 
     /// <inheritdoc />
-    public override string Name => "WokeJellyfinPro";
+    public override string Name => "MediaLens";
 
     /// <inheritdoc />
     public override string Description =>

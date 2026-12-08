@@ -1,16 +1,16 @@
 {
   "id": "9a7f3c21-6b4e-4d2a-8c15-3e6f7b2d9a41",
-  "name": "WokeJellyfinPro",
+  "name": "MediaLens",
   "version": "1.0.2.0",
-  "assemblyFileName": "Jellyfin.Plugin.WokeJellyfinPro.dll",
-  "description": "Subscription-based Woke Score badges for Jellyfin. API keys come from https://wokejelly.nekostash.com.",
-  "overview": "Shows Woke Score ratings on posters, item pages and the player using a WokeJellyfinPro subscription and API key.",
-  "owner": "WokeJellyfinPro",
+  "assemblyFileName": "Jellyfin.Plugin.MediaLens.dll",
+  "description": "Subscription-based Woke Score badges for Jellyfin. API keys come from https://medialens.nekostash.com.",
+  "overview": "Shows Woke Score ratings on posters, item pages and the player using a MediaLens subscription and API key.",
+  "owner": "MediaLens",
   "category": "General",
   "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
   "targetAbi": "10.11.0.0",
   "timestamp": "2026-12-05T00:00:00Z",
   "status": "Active",
   "autoUpdate": true,
-  "imagePath": "/var/lib/jellyfin/plugins/WokeJellyfinPro_1.0.2.0/logo.jpg"
+  "imagePath": "/var/lib/jellyfin/plugins/MediaLens_1.0.2.0/logo.jpg"
 }

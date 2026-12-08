@@ -1,6 +1,6 @@
 using System;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Exponential backoff with jitter for transient API failures. Permanent

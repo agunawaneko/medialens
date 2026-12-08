@@ -1,4 +1,4 @@
-namespace Jellyfin.Plugin.WokeJellyfinPro.Controllers;
+namespace Jellyfin.Plugin.MediaLens.Controllers;
 
 /// <summary>
 /// Score lookup response. The shape matches the existing WokeMeter plugin so the
@@ -65,7 +65,7 @@ public sealed record WokeScoreResponse
 }
 
 /// <summary>Public client configuration returned to the injected script.</summary>
-public sealed class WokeJellyfinProClientConfig
+public sealed class MediaLensClientConfig
 {
     /// <summary>Gets or sets a value indicating whether badges should render.</summary>
     public bool Enabled { get; set; }

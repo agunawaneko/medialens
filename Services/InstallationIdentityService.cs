@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using MediaBrowser.Common.Configuration;
 using Microsoft.Extensions.Logging;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Stores the installation identity in a dedicated JSON file under the plugin
@@ -16,7 +16,7 @@ namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
 /// </summary>
 public sealed class InstallationIdentityService : IInstallationIdentityService
 {
-    private const string DirectoryName = "WokeJellyfinPro";
+    private const string DirectoryName = "MediaLens";
     private const string FileName = "installation.json";
 
     private readonly IApplicationPaths _applicationPaths;
@@ -67,11 +67,11 @@ public sealed class InstallationIdentityService : IInstallationIdentityService
                         return _cached;
                     }
 
-                    _logger.LogWarning("WokeJellyfinPro installation file is incomplete; generating new credentials");
+                    _logger.LogWarning("MediaLens installation file is incomplete; generating new credentials");
                 }
                 catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
                 {
-                    _logger.LogWarning(ex, "WokeJellyfinPro could not read its installation file");
+                    _logger.LogWarning(ex, "MediaLens could not read its installation file");
                 }
             }
 
@@ -85,7 +85,7 @@ public sealed class InstallationIdentityService : IInstallationIdentityService
 
             await WriteAsync(created, cancellationToken).ConfigureAwait(false);
             _cached = created;
-            _logger.LogInformation("WokeJellyfinPro generated installation credentials for {ServerId}", created.ServerId);
+            _logger.LogInformation("MediaLens generated installation credentials for {ServerId}", created.ServerId);
             return created;
         }
         finally
@@ -144,7 +144,7 @@ public sealed class InstallationIdentityService : IInstallationIdentityService
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PlatformNotSupportedException)
             {
-                _logger.LogDebug(ex, "WokeJellyfinPro could not restrict installation file permissions");
+                _logger.LogDebug(ex, "MediaLens could not restrict installation file permissions");
             }
         }
 

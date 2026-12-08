@@ -1,4 +1,4 @@
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Error codes returned by the subscription backend and surfaced to the Jellyfin

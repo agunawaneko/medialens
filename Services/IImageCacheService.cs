@@ -1,6 +1,6 @@
 using System;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Caches rendered poster overlay images.

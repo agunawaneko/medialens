@@ -2,13 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
-    <RootNamespace>Jellyfin.Plugin.WokeJellyfinPro</RootNamespace>
-    <AssemblyName>Jellyfin.Plugin.WokeJellyfinPro</AssemblyName>
+    <RootNamespace>Jellyfin.Plugin.MediaLens</RootNamespace>
+    <AssemblyName>Jellyfin.Plugin.MediaLens</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Nullable>enable</Nullable>
     <Version>1.0.2</Version>
-    <Authors>WokeJellyfinPro</Authors>
-    <Description>Subscription-based Woke Score plugin for Jellyfin. Create an account at https://wokejelly.nekostash.com/register (verify the 6-digit email code), pick a plan at https://wokejelly.nekostash.com/pricing, generate a jwk_live_... key at https://wokejelly.nekostash.com/dashboard/api-keys, and paste it into the plugin's Subscription API key setting.</Description>
+    <Authors>MediaLens</Authors>
+    <Description>Subscription-based Woke Score plugin for Jellyfin. Create an account at https://medialens.nekostash.com/register (verify the 6-digit email code), pick a plan at https://medialens.nekostash.com/pricing, generate a jwk_live_... key at https://medialens.nekostash.com/dashboard/api-keys, and paste it into the plugin's Subscription API key setting.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -32,8 +32,8 @@
   <ItemGroup>
     <None Remove="Configuration\configPage.html" />
     <EmbeddedResource Include="Configuration\configPage.html" />
-    <None Remove="Web\wokejellyfinpro.js" />
-    <EmbeddedResource Include="Web\wokejellyfinpro.js" />
+    <None Remove="Web\medialens.js" />
+    <EmbeddedResource Include="Web\medialens.js" />
   </ItemGroup>
 
   <ItemGroup>

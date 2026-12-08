@@ -3,17 +3,17 @@ using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Jellyfin.Plugin.WokeJellyfinPro;
-using Jellyfin.Plugin.WokeJellyfinPro.Services;
+using Jellyfin.Plugin.MediaLens;
+using Jellyfin.Plugin.MediaLens.Services;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Middleware;
+namespace Jellyfin.Plugin.MediaLens.Middleware;
 
 /// <summary>
-/// Middleware that burns WokeJellyfinPro score badges into poster images for native clients.
+/// Middleware that burns MediaLens score badges into poster images for native clients.
 /// </summary>
 public sealed class ImageOverlayMiddleware
 {
@@ -100,14 +100,14 @@ public sealed class ImageOverlayMiddleware
             return;
         }
 
-        Jellyfin.Plugin.WokeJellyfinPro.Controllers.WokeScoreResponse? score;
+        Jellyfin.Plugin.MediaLens.Controllers.WokeScoreResponse? score;
         try
         {
             score = await _scoreService.GetScoreAsync(item, context.RequestAborted).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "WokeJellyfinPro overlay: score lookup failed for {ItemId}", itemId);
+            _logger.LogDebug(ex, "MediaLens overlay: score lookup failed for {ItemId}", itemId);
             await _next(context).ConfigureAwait(false);
             return;
         }
@@ -125,7 +125,7 @@ public sealed class ImageOverlayMiddleware
         {
             context.Response.ContentType = IsPng(cachedBytes) ? "image/png" : "image/jpeg";
             context.Response.ContentLength = cachedBytes.Length;
-            context.Response.Headers["X-WokeJellyfinPro-Overlay"] = "cached";
+            context.Response.Headers["X-MediaLens-Overlay"] = "cached";
             await context.Response.Body.WriteAsync(cachedBytes, context.RequestAborted).ConfigureAwait(false);
             return;
         }
@@ -175,7 +175,7 @@ public sealed class ImageOverlayMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "WokeJellyfinPro overlay: render failed for {ItemId}", itemId);
+            _logger.LogDebug(ex, "MediaLens overlay: render failed for {ItemId}", itemId);
             rendered = null;
         }
 
@@ -191,7 +191,7 @@ public sealed class ImageOverlayMiddleware
         context.Response.Headers.Remove("ETag");
         context.Response.Headers.Remove("Last-Modified");
         context.Response.Headers.Remove("Accept-Ranges");
-        context.Response.Headers["X-WokeJellyfinPro-Overlay"] = "applied";
+        context.Response.Headers["X-MediaLens-Overlay"] = "applied";
         if (string.IsNullOrWhiteSpace(contentType))
         {
             context.Response.ContentType = IsPng(rendered) ? "image/png" : "image/jpeg";
@@ -231,7 +231,7 @@ public sealed class ImageOverlayMiddleware
         return config.OverlayPrimary;
     }
 
-    private static string BuildCacheKey(BaseItem item, string imageType, string imageTag, Jellyfin.Plugin.WokeJellyfinPro.Controllers.WokeScoreResponse? score, PluginConfiguration config)
+    private static string BuildCacheKey(BaseItem item, string imageType, string imageTag, Jellyfin.Plugin.MediaLens.Controllers.WokeScoreResponse? score, PluginConfiguration config)
     {
         var scorePart = score?.Found == true && score.Score.HasValue
             ? score.Score.Value.ToString(CultureInfo.InvariantCulture)

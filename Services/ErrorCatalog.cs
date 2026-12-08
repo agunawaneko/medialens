@@ -1,6 +1,6 @@
 using System;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Shared, side-effect free mapping of backend error codes to plugin error codes
@@ -72,7 +72,7 @@ public static class ErrorCatalog
             PluginErrorCode.None => string.Empty,
             PluginErrorCode.NotConfigured => "Configure a subscription API key in the plugin settings.",
             PluginErrorCode.InvalidApiKey => "The API key is invalid or was revoked. Create a new key in the dashboard and save it here.",
-            PluginErrorCode.SubscriptionRequired => "An active WokeJellyfinPro subscription is required. Choose a paid plan in the dashboard.",
+            PluginErrorCode.SubscriptionRequired => "An active MediaLens subscription is required. Choose a paid plan in the dashboard.",
             PluginErrorCode.SubscriptionExpired => "The subscription has expired. Renew the plan to restore Woke Scores.",
             PluginErrorCode.ServerNotRegistered => "This Jellyfin server is not registered. Activate it from the plugin settings.",
             PluginErrorCode.ServerActivationLimit => "The plan's Jellyfin server limit has been reached. Reset an old server or upgrade the plan.",
@@ -80,10 +80,10 @@ public static class ErrorCatalog
             PluginErrorCode.ApiQuotaExceeded => "The monthly API request quota has been exceeded. Upgrade the plan or wait for the next period.",
             PluginErrorCode.RateLimited => "The subscription API is rate limiting requests. Scores resume automatically.",
             PluginErrorCode.ApiUnavailable => "The subscription API is temporarily unavailable. Jellyfin keeps working; scores return when it recovers.",
-            PluginErrorCode.AccountSuspended => "The account is suspended. Contact the operator of the WokeJellyfinPro service.",
+            PluginErrorCode.AccountSuspended => "The account is suspended. Contact the operator of the MediaLens service.",
             PluginErrorCode.ApiKeyAlreadyBound => "This API key is already bound to another Jellyfin server. Create a separate key for each server in the dashboard and paste the new key here.",
             PluginErrorCode.ServerAlreadyRegistered => "This Jellyfin server is already registered to another account or API key. Reset it in the dashboard, then activate it again.",
-            _ => "The WokeJellyfinPro service returned an unexpected response."
+            _ => "The MediaLens service returned an unexpected response."
         };
     }
 }

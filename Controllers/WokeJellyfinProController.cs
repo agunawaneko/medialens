@@ -3,43 +3,43 @@ using System.Globalization;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
-using Jellyfin.Plugin.WokeJellyfinPro.Services;
+using Jellyfin.Plugin.MediaLens.Services;
 using MediaBrowser.Controller.Library;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Controllers;
+namespace Jellyfin.Plugin.MediaLens.Controllers;
 
 /// <summary>
 /// Serves the injected browser script, score lookups and administrator setup
 /// endpoints. The API key and device secret never reach the browser.
 /// </summary>
 [ApiController]
-[Route("WokeJellyfinPro")]
-public class WokeJellyfinProController : ControllerBase
+[Route("MediaLens")]
+public class MediaLensController : ControllerBase
 {
     private readonly ILibraryManager _libraryManager;
     private readonly IWokeScoreService _scoreService;
     private readonly ISubscriptionService _subscriptionService;
     private readonly IInstallationIdentityService _identityService;
-    private readonly ILogger<WokeJellyfinProController> _logger;
+    private readonly ILogger<MediaLensController> _logger;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="WokeJellyfinProController"/> class.
+    /// Initializes a new instance of the <see cref="MediaLensController"/> class.
     /// </summary>
     /// <param name="libraryManager">Library manager.</param>
     /// <param name="scoreService">Score service.</param>
     /// <param name="subscriptionService">Subscription service.</param>
     /// <param name="identityService">Installation identity service.</param>
     /// <param name="logger">Logger.</param>
-    public WokeJellyfinProController(
+    public MediaLensController(
         ILibraryManager libraryManager,
         IWokeScoreService scoreService,
         ISubscriptionService subscriptionService,
         IInstallationIdentityService identityService,
-        ILogger<WokeJellyfinProController> logger)
+        ILogger<MediaLensController> logger)
     {
         _libraryManager = libraryManager;
         _scoreService = scoreService;
@@ -62,14 +62,14 @@ public class WokeJellyfinProController : ControllerBase
         var assembly = Assembly.GetExecutingAssembly();
         var resourceName = string.Format(
             CultureInfo.InvariantCulture,
-            "{0}.Web.wokejellyfinpro.js",
+            "{0}.Web.medialens.js",
             GetType().Namespace?.Replace(".Controllers", string.Empty, StringComparison.Ordinal));
         var stream = assembly.GetManifestResourceStream(resourceName);
         if (stream is null)
         {
             foreach (var name in assembly.GetManifestResourceNames())
             {
-                if (name.EndsWith("wokejellyfinpro.js", StringComparison.OrdinalIgnoreCase))
+                if (name.EndsWith("medialens.js", StringComparison.OrdinalIgnoreCase))
                 {
                     stream = assembly.GetManifestResourceStream(name);
                     break;
@@ -87,7 +87,7 @@ public class WokeJellyfinProController : ControllerBase
     [HttpGet("ClientConfig")]
     [Authorize]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    public ActionResult<WokeJellyfinProClientConfig> GetClientConfig()
+    public ActionResult<MediaLensClientConfig> GetClientConfig()
     {
         var config = Config;
         var configured = config is not null
@@ -99,7 +99,7 @@ public class WokeJellyfinProController : ControllerBase
             _ = _subscriptionService.HeartbeatAsync(CancellationToken.None);
         }
 
-        return Ok(new WokeJellyfinProClientConfig
+        return Ok(new MediaLensClientConfig
         {
             Enabled = configured && config!.Entitled,
             EnableOnPlayer = false,
@@ -227,7 +227,7 @@ public class WokeJellyfinProController : ControllerBase
 
         var result = await _subscriptionService.ActivateAsync(serverName, cancellationToken).ConfigureAwait(false);
         _logger.LogInformation(
-            "WokeJellyfinPro activation {Outcome} for {ServerId}",
+            "MediaLens activation {Outcome} for {ServerId}",
             result.Success ? "succeeded" : "failed",
             result.ServerId);
 
@@ -266,7 +266,7 @@ public class WokeJellyfinProController : ControllerBase
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "WokeJellyfinPro validation failed");
+            _logger.LogError(ex, "MediaLens validation failed");
             return StatusCode(StatusCodes.Status503ServiceUnavailable, new
             {
                 valid = false,

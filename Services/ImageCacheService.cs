@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Simple in-memory image cache with TTL.

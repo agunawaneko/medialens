@@ -1,9 +1,9 @@
-using Jellyfin.Plugin.WokeJellyfinPro.Controllers;
+using Jellyfin.Plugin.MediaLens.Controllers;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
-/// Renders a WokeJellyfinPro badge onto a poster image.
+/// Renders a MediaLens badge onto a poster image.
 /// </summary>
 public interface IImageOverlayService
 {

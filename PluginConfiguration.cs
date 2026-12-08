@@ -1,6 +1,6 @@
 using MediaBrowser.Model.Plugins;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro;
+namespace Jellyfin.Plugin.MediaLens;
 
 /// <summary>
 /// Plugin configuration.
@@ -16,8 +16,8 @@ public class PluginConfiguration : BasePluginConfiguration
     /// </summary>
     public PluginConfiguration()
     {
-        ScoreApiBaseUrl = "https://wokejelly.nekostash.com";
-        SubscriptionApiBaseUrl = "https://wokejelly.nekostash.com";
+        ScoreApiBaseUrl = "https://medialens.nekostash.com";
+        SubscriptionApiBaseUrl = "https://medialens.nekostash.com";
         SubscriptionApiKey = string.Empty;
         ServerId = string.Empty;
         ConnectionStatus = "unconfigured";
@@ -51,7 +51,7 @@ public class PluginConfiguration : BasePluginConfiguration
     public string SubscriptionApiBaseUrl { get; set; }
 
     /// <summary>
-    /// Gets or sets the WokeJellyfinPro API key (jwk_live_...). Only sent from the Jellyfin server.
+    /// Gets or sets the MediaLens API key (jwk_live_...). Only sent from the Jellyfin server.
     /// </summary>
     public string SubscriptionApiKey { get; set; }
 

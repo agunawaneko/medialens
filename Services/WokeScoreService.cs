@@ -7,15 +7,15 @@ using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Jellyfin.Plugin.WokeJellyfinPro.Controllers;
+using Jellyfin.Plugin.MediaLens.Controllers;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
 using Microsoft.Extensions.Logging;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
-/// Score lookup client. It preserves the WokeJellyfinPro payload contract while adding
+/// Score lookup client. It preserves the MediaLens payload contract while adding
 /// subscription validation and device authentication headers. Failures never
 /// throw into Jellyfin's library pipeline; they are reported on the response.
 /// </summary>
@@ -171,7 +171,7 @@ public sealed class WokeScoreService : IWokeScoreService
                 if (config.DiagnosticLogging)
                 {
                     _logger.LogWarning(
-                        "WokeJellyfinPro score lookup for {ProviderId} failed with {StatusCode}: {Code}",
+                        "MediaLens score lookup for {ProviderId} failed with {StatusCode}: {Code}",
                         providerId,
                         (int)response.StatusCode,
                         code);
@@ -214,17 +214,17 @@ public sealed class WokeScoreService : IWokeScoreService
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            _logger.LogWarning("WokeJellyfinPro score request timed out for {ProviderId}", providerId);
+            _logger.LogWarning("MediaLens score request timed out for {ProviderId}", providerId);
             return Error(PluginErrorCode.ApiUnavailable, itemId);
         }
         catch (HttpRequestException ex)
         {
-            _logger.LogWarning("WokeJellyfinPro could not reach the score API: {Message}", ex.Message);
+            _logger.LogWarning("MediaLens could not reach the score API: {Message}", ex.Message);
             return Error(PluginErrorCode.ApiUnavailable, itemId);
         }
         catch (JsonException)
         {
-            _logger.LogWarning("WokeJellyfinPro received invalid JSON for {ProviderId}", providerId);
+            _logger.LogWarning("MediaLens received invalid JSON for {ProviderId}", providerId);
             return Error(PluginErrorCode.ApiUnavailable, itemId);
         }
     }
@@ -327,7 +327,7 @@ public sealed class WokeScoreService : IWokeScoreService
 
     private static string ScoreBaseUrl(PluginConfiguration config)
     {
-        return "https://wokejelly.nekostash.com";
+        return "https://medialens.nekostash.com";
     }
 
     private static string? BuildSourceUrl(string baseUrl, string? imdbId)

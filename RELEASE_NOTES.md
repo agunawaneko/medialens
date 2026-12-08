@@ -1,4 +1,4 @@
-# WokeJellyfinPro 1.0.2 — Release Notes
+# MediaLens 1.0.2 — Release Notes
 
 Update release adding trial license support.
 
@@ -25,7 +25,7 @@ Initial release of the subscription-backed Woke Score plugin for Jellyfin 10.11.
 
 - Jellyfin 10.11.x
 - .NET 9 runtime (provided by Jellyfin)
-- A WokeJellyfinPro account and API key from https://wokejelly.nekostash.com
+- A MediaLens account and API key from https://medialens.nekostash.com
 
 ## Credits
 

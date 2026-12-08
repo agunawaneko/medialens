@@ -1,9 +1,9 @@
 using System.Threading;
 using System.Threading.Tasks;
-using Jellyfin.Plugin.WokeJellyfinPro.Controllers;
+using Jellyfin.Plugin.MediaLens.Controllers;
 using MediaBrowser.Controller.Entities;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
 /// Resolves Woke Scores for Jellyfin items through the subscription-protected API.

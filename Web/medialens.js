@@ -1,21 +1,21 @@
 (function () {
     'use strict';
 
-    var PLUGIN_NAME = 'WokeJellyfinPro';
-    var SCRIPT_ID = 'wokejellyfinpro-client-script';
-    var BADGE_CLASS = 'wokejellyfinpro-badge';
-    var DETAILS_BADGE_ID = 'wokejellyfinpro-details-badge';
-    var OSD_BADGE_ID = 'wokejellyfinpro-osd-badge';
-    var WOKE_DESC_ID = 'wokejellyfinpro-woke-description';
-    var CARD_BADGE_CLASS = 'wokejellyfinpro-card-badge';
-    var STYLE_ID = 'wokejellyfinpro-style';
+    var PLUGIN_NAME = 'MediaLens';
+    var SCRIPT_ID = 'medialens-client-script';
+    var BADGE_CLASS = 'medialens-badge';
+    var DETAILS_BADGE_ID = 'medialens-details-badge';
+    var OSD_BADGE_ID = 'medialens-osd-badge';
+    var WOKE_DESC_ID = 'medialens-woke-description';
+    var CARD_BADGE_CLASS = 'medialens-card-badge';
+    var STYLE_ID = 'medialens-style';
     var GRID_TYPES = { Movie: true, Series: true, Episode: true, Season: true, Video: true, Trailer: true, BoxSet: true };
     var MAX_CONCURRENT_GRID_LOOKUPS = 4;
 
-    if (window.__wokeJellyfinProInitialized) {
+    if (window.__mediaLensInitialized) {
         return;
     }
-    window.__wokeJellyfinProInitialized = true;
+    window.__mediaLensInitialized = true;
 
     var config = {
         enabled: false,
@@ -80,33 +80,33 @@
         style.textContent = [
             '.' + BADGE_CLASS + '{display:inline-flex;align-items:center;gap:.3em;text-decoration:none;white-space:nowrap;vertical-align:middle;}',
             '.' + BADGE_CLASS + ':hover{text-decoration:none;}',
-            '.wokejellyfinpro-chip{display:inline-flex;align-items:center;padding:.3em .6em;border-radius:999px;font-weight:700;font-size:var(--wokejellyfinpro-badge-font-size,.9rem);line-height:1.2;background:rgba(20,20,20,.72);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px);white-space:nowrap;font-variant-numeric:tabular-nums;}',
-            '.wokejellyfinpro-chip.wokejellyfinpro-low{background:rgba(34,139,34,.78);border-color:rgba(34,139,34,.95);}',
-            '.wokejellyfinpro-chip.wokejellyfinpro-mid{background:rgba(184,134,11,.82);border-color:rgba(218,165,32,.95);}',
-            '.wokejellyfinpro-chip.wokejellyfinpro-high{background:rgba(178,34,34,.82);border-color:rgba(220,20,60,.95);}',
-            '.wokejellyfinpro-chip.wokejellyfinpro-none{background:rgba(90,90,90,.72);border-color:rgba(255,255,255,.2);}',
-            '#wokejellyfinpro-details-badge{margin:.4em 0;}',
-            '#wokejellyfinpro-osd-badge{margin-right:.75em;pointer-events:auto;}',
-            '.wokejellyfinpro-osd-wrap{display:inline-flex;align-items:center;}',
+            '.medialens-chip{display:inline-flex;align-items:center;padding:.3em .6em;border-radius:999px;font-weight:700;font-size:var(--medialens-badge-font-size,.9rem);line-height:1.2;background:rgba(20,20,20,.72);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px);white-space:nowrap;font-variant-numeric:tabular-nums;}',
+            '.medialens-chip.medialens-low{background:rgba(34,139,34,.78);border-color:rgba(34,139,34,.95);}',
+            '.medialens-chip.medialens-mid{background:rgba(184,134,11,.82);border-color:rgba(218,165,32,.95);}',
+            '.medialens-chip.medialens-high{background:rgba(178,34,34,.82);border-color:rgba(220,20,60,.95);}',
+            '.medialens-chip.medialens-none{background:rgba(90,90,90,.72);border-color:rgba(255,255,255,.2);}',
+            '#medialens-details-badge{margin:.4em 0;}',
+            '#medialens-osd-badge{margin-right:.75em;pointer-events:auto;}',
+            '.medialens-osd-wrap{display:inline-flex;align-items:center;}',
             '.' + CARD_BADGE_CLASS + '{position:absolute;top:.35em;left:.35em;z-index:100;display:inline-flex;flex-wrap:wrap;max-width:calc(100% - .7em);align-items:center;gap:.2em;text-decoration:none;white-space:nowrap;pointer-events:auto;}',
             '.' + CARD_BADGE_CLASS + ':hover{text-decoration:none;}',
-            '.' + CARD_BADGE_CLASS + ' .wokejellyfinpro-chip{font-size:var(--wokejellyfinpro-card-font-size,1rem);padding:.18em .45em;box-shadow:0 1px 4px rgba(0,0,0,.35);}',
-            '.wokejellyfinpro-woke-description{margin:0 0 .75em 0;padding:.55em .8em;border-left:3px solid rgba(184,134,11,.9);background:rgba(184,134,11,.12);border-radius:4px;font-style:italic;opacity:.95;}'
+            '.' + CARD_BADGE_CLASS + ' .medialens-chip{font-size:var(--medialens-card-font-size,1rem);padding:.18em .45em;box-shadow:0 1px 4px rgba(0,0,0,.35);}',
+            '.medialens-woke-description{margin:0 0 .75em 0;padding:.55em .8em;border-left:3px solid rgba(184,134,11,.9);background:rgba(184,134,11,.12);border-radius:4px;font-style:italic;opacity:.95;}'
         ].join('');
         document.head.appendChild(style);
     }
 
     function scoreClass(score) {
         if (score === null || score === undefined) {
-            return 'wokejellyfinpro-none';
+            return 'medialens-none';
         }
         if (score >= 7) {
-            return 'wokejellyfinpro-high';
+            return 'medialens-high';
         }
         if (score >= 4) {
-            return 'wokejellyfinpro-mid';
+            return 'medialens-mid';
         }
-        return 'wokejellyfinpro-low';
+        return 'medialens-low';
     }
 
     function ratingText(value) {
@@ -121,14 +121,14 @@
     // below 7 is red. The Woke score keeps its own scale via scoreClass().
     function criticClass(value) {
         if (value === null || value === undefined) {
-            return 'wokejellyfinpro-none';
+            return 'medialens-none';
         }
-        return value >= 7 ? 'wokejellyfinpro-low' : 'wokejellyfinpro-high';
+        return value >= 7 ? 'medialens-low' : 'medialens-high';
     }
 
     function appendChip(parent, className, text) {
         var chip = document.createElement('span');
-        chip.className = 'wokejellyfinpro-chip ' + className;
+        chip.className = 'medialens-chip ' + className;
         chip.textContent = text;
         parent.appendChild(chip);
         return chip;
@@ -137,7 +137,7 @@
     // One pill per rating, each with its own colour: w<woke>/i<IMDb>/c<community>.
     function renderChips(parent, data) {
         if (!data || !data.found || data.score === null || data.score === undefined) {
-            appendChip(parent, 'wokejellyfinpro-none', 'N/A');
+            appendChip(parent, 'medialens-none', 'N/A');
             return;
         }
 
@@ -172,7 +172,7 @@
 
         renderChips(link, data);
 
-        var titleParts = ['WokeJellyfinPro score'];
+        var titleParts = ['MediaLens score'];
         if (data && data.title) {
             titleParts.push(data.title);
         }
@@ -202,7 +202,7 @@
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.href = (data && data.sourceUrl) ? data.sourceUrl : '#';
-        link.setAttribute('data-wokejellyfinpro-card-badge', '1');
+        link.setAttribute('data-medialens-card-badge', '1');
         if (!data || !data.sourceUrl) {
             link.addEventListener('click', function (e) { e.preventDefault(); });
         }
@@ -210,7 +210,7 @@
 
         renderChips(link, data);
 
-        var titleParts = ['WokeJellyfinPro score'];
+        var titleParts = ['MediaLens score'];
         if (data && data.title) {
             titleParts.push(data.title);
         }
@@ -271,17 +271,17 @@
         if (typeof cardSize !== 'number' || cardSize <= 0) {
             cardSize = 1;
         }
-        document.documentElement.style.setProperty('--wokejellyfinpro-card-font-size', cardSize + 'rem');
+        document.documentElement.style.setProperty('--medialens-card-font-size', cardSize + 'rem');
 
         var badgeSize = config.badgeFontSize;
         if (typeof badgeSize !== 'number' || badgeSize <= 0) {
             badgeSize = 0.9;
         }
-        document.documentElement.style.setProperty('--wokejellyfinpro-badge-font-size', badgeSize + 'rem');
+        document.documentElement.style.setProperty('--medialens-badge-font-size', badgeSize + 'rem');
     }
 
     function loadConfig() {
-        return fetchJson('WokeJellyfinPro/ClientConfig').then(function (data) {
+        return fetchJson('MediaLens/ClientConfig').then(function (data) {
             config.enabled = !!field(data, 'enabled');
             config.enableOnPlayer = field(data, 'enableOnPlayer') === true;
             config.enableOnItemDetails = field(data, 'enableOnItemDetails') === true;
@@ -315,7 +315,7 @@
             return pending[itemId];
         }
 
-        pending[itemId] = fetchJson('WokeJellyfinPro/Score/' + encodeURIComponent(itemId)).then(function (data) {
+        pending[itemId] = fetchJson('MediaLens/Score/' + encodeURIComponent(itemId)).then(function (data) {
             delete pending[itemId];
             var normalized = normalizeScore(data);
             scoreCache[itemId] = normalized;
@@ -448,7 +448,7 @@
         removeWokeDescription();
         var block = document.createElement('div');
         block.id = WOKE_DESC_ID;
-        block.className = 'wokejellyfinpro-woke-description';
+        block.className = 'medialens-woke-description';
         block.textContent = text;
         overview.parentNode.insertBefore(block, overview);
     }
@@ -547,7 +547,7 @@
 
         removeBadge(OSD_BADGE_ID);
         var badge = makeBadge(OSD_BADGE_ID, data);
-        badge.classList.add('wokejellyfinpro-osd');
+        badge.classList.add('medialens-osd');
         container.insertBefore(badge, container.firstChild);
     }
 
@@ -591,9 +591,9 @@
                 badges[i].parentNode.removeChild(badges[i]);
             }
         }
-        var cards = document.querySelectorAll('.card[data-wokejellyfinpro-card-id]');
+        var cards = document.querySelectorAll('.card[data-medialens-card-id]');
         for (var j = 0; j < cards.length; j++) {
-            cards[j].removeAttribute('data-wokejellyfinpro-card-id');
+            cards[j].removeAttribute('data-medialens-card-id');
         }
     }
 
@@ -624,7 +624,7 @@
 
         var existing = card.querySelector('.' + CARD_BADGE_CLASS);
         if (existing) {
-            if (existing.getAttribute('data-wokejellyfinpro-item-id') === itemId) {
+            if (existing.getAttribute('data-medialens-item-id') === itemId) {
                 return;
             }
             if (existing.parentNode) {
@@ -648,9 +648,9 @@
         }
 
         var badge = makeCardBadge(data);
-        badge.setAttribute('data-wokejellyfinpro-item-id', itemId);
+        badge.setAttribute('data-medialens-item-id', itemId);
         container.appendChild(badge);
-        card.setAttribute('data-wokejellyfinpro-card-id', itemId);
+        card.setAttribute('data-medialens-card-id', itemId);
     }
 
     function renderCardBadgesByItemId(itemId, data) {
@@ -725,7 +725,7 @@
             }
 
             var existing = card.querySelector('.' + CARD_BADGE_CLASS);
-            if (existing && existing.getAttribute('data-wokejellyfinpro-item-id') === itemId) {
+            if (existing && existing.getAttribute('data-medialens-item-id') === itemId) {
                 continue;
             }
 

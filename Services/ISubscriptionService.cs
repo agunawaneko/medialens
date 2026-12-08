@@ -1,10 +1,10 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
-/// Talks to the WokeJellyfinPro subscription backend.
+/// Talks to the MediaLens subscription backend.
 /// </summary>
 public interface ISubscriptionService
 {

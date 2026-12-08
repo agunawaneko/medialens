@@ -2,15 +2,15 @@
   <img src="screenshots/logo.png" width="125" alt="Home Page">
 </p>
 
-# WokeJellyfinPro
+# MediaLens
 
-WokeJellyfinPro adds **Woke Scores** to your Jellyfin library. It shows how much
+MediaLens adds **Woke Scores** to your Jellyfin library. It shows how much
 "woke" content a movie or show contains, next to the scores you already know
 (Jellyfin community rating), so you can decide what to watch before
 you press play.
 
 It works inside the normal Jellyfin web interface and on native clients, and it
-needs a WokeJellyfinPro subscription and API key.
+needs a MediaLens subscription and API key.
 
 ## What it shows
 
@@ -63,7 +63,7 @@ once per image.
 
 ## Where the scores come from
 
-Scores are fetched from the WokeJellyfinPro service and cached on your Jellyfin
+Scores are fetched from the MediaLens service and cached on your Jellyfin
 server. Nothing is scraped or generated on your machine. 
 The optional burned-in overlays only change the image bytes that
 Jellyfin serves for that request.
@@ -71,7 +71,7 @@ Jellyfin serves for that request.
 ## Requirements
 
 - Jellyfin 10.11.x
-- A WokeJellyfinPro account with an active plan
+- A MediaLens account with an active plan
 - One API key per Jellyfin server
 
 ## Installation
@@ -80,7 +80,7 @@ Jellyfin serves for that request.
 
 1. Open the Jellyfin Dashboard and go to **Plugins → Repositories**.
 2. Click the **+** button to add a new repository.
-3. Enter a name (for example `WokeJellyfinPro`).
+3. Enter a name (for example `MediaLens`).
 4. Paste the repository URL:
 
    ```
@@ -89,16 +89,16 @@ Jellyfin serves for that request.
 
    
 5. Click **Save**, then open the **Catalog** tab and refresh.
-6. Find **WokeJellyfinPro**, install it, and restart Jellyfin.
-7. Open **Dashboard → Plugins → WokeJellyfinPro**, paste your `jwk_live_...` key
+6. Find **MediaLens**, install it, and restart Jellyfin.
+7. Open **Dashboard → Plugins → MediaLens**, paste your `jwk_live_...` key
    into **Subscription API key**, then click **Save and activate**.
 
 ### Manual installation
 
-1. Copy `Jellyfin.Plugin.WokeJellyfinPro.dll`,`logo.png` and `meta.json` into
-   `<jellyfin-config>/plugins/WokeJellyfinPro/`.
+1. Copy `Jellyfin.Plugin.MediaLens.dll`,`logo.png` and `meta.json` into
+   `<jellyfin-config>/plugins/MediaLens/`.
 2. Restart Jellyfin.
-3. Open **Dashboard → Plugins → WokeJellyfinPro**.
+3. Open **Dashboard → Plugins → MediaLens**.
 4. Paste your `jwk_live_...` key into **Subscription API key**.
 5. Click **Save and activate**.
 
@@ -129,11 +129,11 @@ validation time. **Check subscription** re-validates at any time without saving.
 
 ## Getting an API key
 
-1. Create an account at <https://wokejelly.nekostash.com/register> (email and
+1. Create an account at <https://medialens.nekostash.com/register> (email and
    password).
 2. Enter the 6-digit code sent to your email to verify the account.
-3. Pick a plan at <https://wokejelly.nekostash.com/pricing>. 
-4. Open <https://wokejelly.nekostash.com/dashboard/api-keys>, name the key (for
+3. Pick a plan at <https://medialens.nekostash.com/pricing>. 
+4. Open <https://medialens.nekostash.com/dashboard/api-keys>, name the key (for
    example "Living room Jellyfin") and click **Create key**.
 5. Copy the key right away — it starts with `jwk_live_` and is shown only once.
 
@@ -147,9 +147,7 @@ user, so the plugin can be evaluated before purchasing a subscription.
 
 - **How to request:** open the dashboard **API Keys** page 
   and click **Generate trial key** . 
-  Each user account may generate a trial key only once; the
-  key is counted even if it is later revoked, so deleting and recreating a key
-  does not reset eligibility (`TRIAL_KEY_ALREADY_EXISTS`).
+  Each user account may generate a trial key only once.
 - **Entitlement:** the trial grants the **Trial** plan for **14 days**. The
   14-day window starts on the key's **first use** (server registration / first
   API call), not at generation time; until then the key shows "14 days on first
@@ -184,7 +182,7 @@ The plugin settings page shows a clear reason whenever scores cannot be loaded:
 | `api_unavailable` | The score service is unreachable; Jellyfin keeps working |
 
 Use **Check subscription** to retry validation after fixing an issue, and see
-<https://wokejelly.nekostash.com/dashboard> for your plan, servers and usage.
+<https://medialens.nekostash.com/dashboard> for your plan, servers and usage.
 
 ## Credits
 

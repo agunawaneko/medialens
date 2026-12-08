@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Jellyfin.Plugin.WokeJellyfinPro;
-using Jellyfin.Plugin.WokeJellyfinPro.Controllers;
+using Jellyfin.Plugin.MediaLens;
+using Jellyfin.Plugin.MediaLens.Controllers;
 using SkiaSharp;
 
-namespace Jellyfin.Plugin.WokeJellyfinPro.Services;
+namespace Jellyfin.Plugin.MediaLens.Services;
 
 /// <summary>
-/// Renders a WokeJellyfinPro badge onto a poster image using SkiaSharp.
+/// Renders a MediaLens badge onto a poster image using SkiaSharp.
 /// </summary>
 public sealed class ImageOverlayService : IImageOverlayService
 {
