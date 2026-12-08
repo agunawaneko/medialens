@@ -12,5 +12,5 @@
   "timestamp": "2026-12-05T00:00:00Z",
   "status": "Active",
   "autoUpdate": true,
-  "imagePath": "/var/lib/jellyfin/plugins/MediaLens_1.0.2.0/logo.jpg"
+  "imagePath": "/var/lib/jellyfin/plugins/MediaLens_1.0.2.0/medialens.jpg"
 }
