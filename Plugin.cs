@@ -17,7 +17,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     /// <summary>
     /// Unique plugin identifier. Do not reuse the legacy WokeMeter GUID.
     /// </summary>
-    public static readonly Guid PluginId = Guid.Parse("9a7f3c21-6b4e-4d2a-8c15-3e6f7b2d9a41");
+    public static readonly Guid PluginId = Guid.Parse("6697445a-afea-4159-bf34-2a2d8f300f32");
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Plugin"/> class.

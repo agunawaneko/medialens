@@ -1,6 +1,6 @@
 [
   {
-    "guid": "9a7f3c21-6b4e-4d2a-8c15-3e6f7b2d9a41",
+    "guid": "6697445a-afea-4159-bf34-2a2d8f300f32",
     "name": "MediaLens",
     "description": "Subscription-based Woke Score badges for Jellyfin. API keys come from https://medialens.nekostash.com: create an account, verify the 6-digit email code, pick a plan, then generate a jwk_live_... key under Dashboard > API keys.",
     "overview": "Shows Woke Score ratings on posters, item pages and the player using a MediaLens subscription and API key. To get a key: 1) Create an account at https://medialens.nekostash.com/register and enter the 6-digit code sent to your email. 2) Choose a plan at https://medialens.nekostash.com/pricing (the free plan is enough to start). 3) Open https://medialens.nekostash.com/dashboard/api-keys, name the key and click Create key. 4) Copy the jwk_live_... key - it is shown only once. 5) Paste it into Dashboard > Plugins > MediaLens > Subscription API key and click Save.",
