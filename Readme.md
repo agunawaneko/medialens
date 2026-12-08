@@ -95,7 +95,7 @@ Jellyfin serves for that request.
 
 ### Manual installation
 
-1. Copy `Jellyfin.Plugin.MediaLens.dll`,`logo.png` and `meta.json` into
+1. Copy `Jellyfin.Plugin.MediaLens.dll`,`medialens.jpg` and `meta.json` into
    `<jellyfin-config>/plugins/MediaLens/`.
 2. Restart Jellyfin.
 3. Open **Dashboard → Plugins → MediaLens**.
