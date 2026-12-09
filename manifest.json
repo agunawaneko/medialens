@@ -13,8 +13,8 @@
         "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/agunawaneko/medialens/releases/download/1.0.2.0/medialens_1.0.2.0.zip",
-        "checksum": "4a1aebc1b5c30852a404cb5b87b0b976",
-        "timestamp": "2026-12-08T06:49:52Z"
+        "checksum": "c635d9298f4069f0c30b220798c057cb",
+        "timestamp": "2026-12-09T01:00:56Z"
       }
     ]
   }

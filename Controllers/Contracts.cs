@@ -82,6 +82,10 @@ public sealed class MediaLensClientConfig
     /// <summary>Gets or sets a value indicating whether grid badges are shown.</summary>
     public bool EnableOnGrid { get; set; }
 
+    /// <summary>Gets or sets a value indicating whether badges are burned into poster images.
+    /// The browser script then skips its own card badge, so the badge is not drawn twice.</summary>
+    public bool PosterOverlay { get; set; }
+
     /// <summary>Gets or sets a value indicating whether unscored titles show a badge.</summary>
     public bool ShowUnscored { get; set; }
 

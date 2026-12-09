@@ -22,6 +22,7 @@
         enableOnPlayer: false,
         enableOnItemDetails: false,
         enableOnGrid: true,
+        posterOverlay: false,
         enableWokeDescription: false,
         showUnscored: false,
         showImdbScore: false,
@@ -286,6 +287,9 @@
             config.enableOnPlayer = field(data, 'enableOnPlayer') === true;
             config.enableOnItemDetails = field(data, 'enableOnItemDetails') === true;
             config.enableOnGrid = field(data, 'enableOnGrid') !== false;
+            // The server already burned the badge into the poster image; a second
+            // badge here would show the score twice.
+            config.posterOverlay = field(data, 'posterOverlay') === true;
             config.enableWokeDescription = field(data, 'enableWokeDescription') === true;
             config.showUnscored = !!field(data, 'showUnscored');
             config.showImdbScore = !!field(data, 'showImdbScore');
@@ -708,7 +712,7 @@
     }
 
     function updateGrid() {
-        if (!config.enabled || !config.enableOnGrid) {
+        if (!config.enabled || !config.enableOnGrid || config.posterOverlay) {
             removeCardBadges();
             return;
         }

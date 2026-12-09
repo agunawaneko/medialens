@@ -105,6 +105,7 @@ public class MediaLensController : ControllerBase
             EnableOnPlayer = false,
             EnableOnItemDetails = false,
             EnableOnGrid = config?.EnableOnGrid ?? true,
+            PosterOverlay = config?.EnablePosterOverlay == true && (config.OverlayPrimary || config.OverlayThumb),
             EnableWokeDescription = config?.EnableWokeDescription ?? false,
             ShowUnscored = config?.ShowUnscored ?? false,
             ShowImdbScore = config?.ShowImdbScore ?? false,
