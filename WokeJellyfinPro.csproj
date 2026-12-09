@@ -6,7 +6,7 @@
     <AssemblyName>Jellyfin.Plugin.MediaLens</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Nullable>enable</Nullable>
-    <Version>1.0.2</Version>
+    <Version>1.0.3</Version>
     <Authors>MediaLens</Authors>
     <Description>Subscription-based Woke Score plugin for Jellyfin. Create an account at https://medialens.nekostash.com/register (verify the 6-digit email code), pick a plan at https://medialens.nekostash.com/pricing, generate a jwk_live_... key at https://medialens.nekostash.com/dashboard/api-keys, and paste it into the plugin's Subscription API key setting.</Description>
   </PropertyGroup>

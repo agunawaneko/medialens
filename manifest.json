@@ -9,12 +9,12 @@
     "imageUrl": "https://raw.githubusercontent.com/agunawaneko/medialens/main/medialens.jpg",
     "versions": [
       {
-        "version": "1.0.2.0",
-        "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
+        "version": "1.0.3.0",
+        "changelog": "Fixed the duplicate Woke Score badge on posters. The badge on library cards now hides when the plugin burns the badge into the poster image.",
         "targetAbi": "10.11.0.0",
-        "sourceUrl": "https://github.com/agunawaneko/medialens/releases/download/1.0.2.0/medialens_1.0.2.0.zip",
-        "checksum": "2c9601baa9ee4ab9e01aa70a32cf7bd2",
-        "timestamp": "2026-12-09T01:04:44Z"
+        "sourceUrl": "https://github.com/agunawaneko/medialens/releases/download/1.0.3.0/medialens_1.0.3.0.zip",
+        "checksum": "6e6c8c512820abfc8282861ded0311f1",
+        "timestamp": "2026-12-09T02:23:05Z"
       }
     ]
   }

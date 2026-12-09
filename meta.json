@@ -1,16 +1,16 @@
 {
   "id": "6697445a-afea-4159-bf34-2a2d8f300f32",
   "name": "MediaLens",
-  "version": "1.0.2.0",
+  "version": "1.0.3.0",
   "assemblyFileName": "Jellyfin.Plugin.MediaLens.dll",
   "description": "Subscription-based Woke Score badges for Jellyfin. API keys come from https://medialens.nekostash.com.",
   "overview": "Shows Woke Score ratings on posters, item pages and the player using a MediaLens subscription and API key.",
   "owner": "MediaLens",
   "category": "General",
-  "changelog": "Added trial license availability: plugin settings now explain the one-time Basic trial API key (14 days from first use, 50 requests, one per account/server).",
+  "changelog": "Fixed the duplicate Woke Score badge on posters. The badge on library cards now hides when the plugin burns the badge into the poster image.",
   "targetAbi": "10.11.0.0",
-  "timestamp": "2026-12-09T01:04:44Z",
+  "timestamp": "2026-12-09T02:23:05Z",
   "status": "Active",
   "autoUpdate": true,
-  "imagePath": "/var/lib/jellyfin/plugins/MediaLens_1.0.2.0/medialens.jpg"
+  "imagePath": "/var/lib/jellyfin/plugins/MediaLens_1.0.3.0/medialens.jpg"
 }

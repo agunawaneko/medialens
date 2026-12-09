@@ -1,4 +1,13 @@
-# MediaLens 1.0.2 — Release Notes
+# MediaLens 1.0.3 — Release Notes
+
+Bug fix release for duplicated poster badges.
+
+## What's new
+
+- Fixed the duplicate Woke Score badge on library cards. When the plugin burns the badge into the poster image, the badge drawn by the web client now hides. Before, both badges showed, one behind the other.
+- The plugin settings page now says that the card badge size is not used while the badge is burned into images.
+
+## 1.0.2 — Release Notes
 
 Update release adding trial license support.
 
